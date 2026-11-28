@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F6E56;
+  --color-primary-hover: #085041;
+  --color-primary-tint: #E1F5EE;
+  --color-background: #FAF9F5;
+  --color-card: #FFFFFF;
+  --color-text: #2C2C2A;
+  --color-text-secondary: #5F5E5A;
+  --color-border: #D3D1C7;
+  --color-turmeric: #EF9F27;
+  --color-focus-ring: #A65E00;
+
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-kannada: "Noto Sans Kannada", sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
