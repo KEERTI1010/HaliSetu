@@ -10,7 +10,7 @@ import {
   Pencil,
   ArrowRight,
 } from 'lucide-react'
-import { translations, type Lang } from '../../locales/translations'
+import { translations, langLabels, type Lang } from '../../locales/translations'
 
 export function LandingPage() {
   const [lang, setLang] = useState<Lang>('en')
@@ -46,22 +46,18 @@ export function LandingPage() {
             </button>
           </nav>
           <div className="flex items-center gap-3">
-            <div className="flex rounded-full border border-[#D3D1C7] text-sm">
-              <button
-                onClick={() => setLang('kn')}
-                className={`px-3 py-1 rounded-l-full ${lang === 'kn' ? 'bg-[#0F6E56] text-white' : ''}`}
-                aria-pressed={lang === 'kn'}
-              >
-                ಕನ್ನಡ
-              </button>
-              <button
-                onClick={() => setLang('en')}
-                className={`px-3 py-1 rounded-r-full ${lang === 'en' ? 'bg-[#0F6E56] text-white' : ''}`}
-                aria-pressed={lang === 'en'}
-              >
-                EN
-              </button>
-            </div>
+<select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              aria-label="Language"
+              className="rounded-full border border-[#D3D1C7] bg-white px-3 py-1 text-sm"
+            >
+              {(Object.keys(langLabels) as Lang[]).map((l) => (
+                <option key={l} value={l}>
+                  {langLabels[l]}
+                </option>
+              ))}
+            </select>
             <button
               onClick={() => navigate('/citizen/lookup')}
               className="hidden rounded-full bg-[#0F6E56] px-4 py-2 text-sm font-medium text-white hover:bg-[#085041] md:inline-flex"
