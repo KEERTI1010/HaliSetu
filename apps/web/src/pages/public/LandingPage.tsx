@@ -46,11 +46,11 @@ export function LandingPage() {
             </button>
           </nav>
           <div className="flex items-center gap-3">
-<select
+            <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
               aria-label="Language"
-              className="rounded-full border border-[#D3D1C7] bg-white px-3 py-1 text-sm"
+              className="min-h-12 rounded-full border border-[#D3D1C7] bg-white px-3 py-2 text-sm"
             >
               {(Object.keys(langLabels) as Lang[]).map((l) => (
                 <option key={l} value={l}>
@@ -60,7 +60,7 @@ export function LandingPage() {
             </select>
             <button
               onClick={() => navigate('/citizen/lookup')}
-              className="hidden rounded-full bg-[#0F6E56] px-4 py-2 text-sm font-medium text-white hover:bg-[#085041] md:inline-flex"
+              className="hidden rounded-full bg-[#0F6E56] px-4 py-2 text-sm font-medium text-white hover:bg-[#085041] md:inline-flex min-h-12"
             >
               {t.findProperty}
             </button>
