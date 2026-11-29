@@ -1,9 +1,159 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { mockProperties } from '../../features/citizen/mockProperties'
+import { dashboardTranslations } from '../../locales/dashboardTranslations'
+import type { Lang } from '../../locales/translations'
+import { langLabels } from '../../locales/translations'
+
 export function CitizenDashboard() {
-  const id = sessionStorage.getItem('verifiedPropertyId')
+  const navigate = useNavigate()
+  const [lang, setLang] = useState<Lang>('en')
+  const t = dashboardTranslations[lang]
+
+  const verifiedId = sessionStorage.getItem('verifiedPropertyId')
+  const [selectedId, setSelectedId] = useState<string>(verifiedId || mockProperties[0].propertyId)
+
+  useEffect(() => {
+    if (!verifiedId) {
+      navigate('/citizen/lookup')
+    }
+  }, [verifiedId, navigate])
+
+  if (!verifiedId) return null
+
+  const property = mockProperties.find((p) => p.propertyId === selectedId) || mockProperties[0]
+  const outstanding = property.assessedTax - property.paidAmount
+  const status =
+    outstanding <= 0 ? 'paid' : outstanding < property.assessedTax ? 'due' : 'overdue'
+
+  const statusLabel =
+    status === 'paid' ? t.statusPaid : status === 'due' ? t.statusDue : t.statusOverdue
+  const statusColor =
+    status === 'paid' ? 'text-[#0F6E56]' : status === 'due' ? 'text-[#A65E00]' : 'text-red-600'
+
+  const action = (label: string) => alert(`${label} — ${t.comingSoon}`)
+
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A] p-6">
-      <h1 className="text-2xl font-semibold">Citizen Dashboard</h1>
-      <p className="mt-2 text-[#5F5E5A]">Verified property: {id}</p>
+    <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A]">
+      <header className="border-b border-[#D3D1C7] bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <h1 className="text-lg font-semibold text-[#0F6E56]">{t.welcome}</h1>
+          <select
+            value={lang}
+            onChange={(e) => setLang(e.target.value as Lang)}
+            aria-label="Language"
+            className="min-h-12 rounded-full border border-[#D3D1C7] bg-white px-3 py-2 text-sm"
+          >
+            {(Object.keys(langLabels) as Lang[]).map((l) => (
+              <option key={l} value={l}>
+                {langLabels[l]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-6 space-y-6">
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm text-[#5F5E5A]">{t.propertyId}</p>
+              <p className="font-semibold">{property.propertyId}</p>
+            </div>
+            <div>
+              <p className="text-sm text-[#5F5E5A]">{t.village}</p>
+              <p className="font-semibold">{property.village}</p>
+            </div>
+            <select
+              value={selectedId}
+              onChange={(e) => setSelectedId(e.target.value)}
+              className="min-h-12 rounded-xl border border-[#D3D1C7] px-3"
+              aria-label="Select property"
+            >
+              {mockProperties.map((p) => (
+                <option key={p.propertyId} value={p.propertyId}>
+                  {p.propertyId}
+                </option>
+              ))}
+            </select>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <h2 className="text-lg font-semibold">{t.financialYear}</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-sm text-[#5F5E5A]">{t.assessed}</p>
+              <p className="text-xl font-bold">₹{property.assessedTax}</p>
+            </div>
+            <div>
+              <p className="text-sm text-[#5F5E5A]">{t.paid}</p>
+              <p className="text-xl font-bold">₹{property.paidAmount}</p>
+            </div>
+            <div>
+              <p className="text-sm text-[#5F5E5A]">{t.outstanding}</p>
+              <p className="text-xl font-bold">₹{outstanding}</p>
+            </div>
+          </div>
+          <p className={`mt-3 font-medium ${statusColor}`}>
+            {statusLabel}
+          </p>
+          <p className="mt-1 text-xs text-[#5F5E5A]">{t.demoLabel}</p>
+        </section>
+
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <h2 className="text-lg font-semibold">{t.propertyDetails}</h2>
+          <dl className="mt-3 grid gap-2 sm:grid-cols-2 text-sm">
+            <div><dt className="text-[#5F5E5A]">{t.owner}</dt><dd>{property.ownerName}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.propertyType}</dt><dd>{property.propertyType}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.ward}</dt><dd>{property.ward}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.taluk}</dt><dd>{property.taluk}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.district}</dt><dd>{property.district}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.area}</dt><dd>{property.areaSqFt}</dd></div>
+          </dl>
+        </section>
+
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <h2 className="text-lg font-semibold">{t.quickActions}</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <button onClick={() => action(t.payTax)} className="min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">
+              {t.payTax}
+            </button>
+            <button onClick={() => action(t.history)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.history}
+            </button>
+            <button onClick={() => action(t.receipt)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.receipt}
+            </button>
+            <button onClick={() => action(t.correction)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.correction}
+            </button>
+            <button onClick={() => action(t.help)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.help}
+            </button>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <h2 className="text-lg font-semibold">{t.paymentHistory}</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {property.transactions.length === 0 && <li>No transactions</li>}
+            {property.transactions.map((tx) => (
+              <li key={tx.id} className="flex justify-between border-b border-[#D3D1C7] pb-2">
+                <span>{tx.date} · {tx.id}</span>
+                <span>₹{tx.amount} · {tx.status}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-[#5F5E5A]">{t.demoLabel}</p>
+        </section>
+
+        {property.dueDate && (
+          <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+            <p className="text-sm text-[#5F5E5A]">Due date: {property.dueDate}</p>
+          </section>
+        )}
+      </main>
     </div>
   )
 }
