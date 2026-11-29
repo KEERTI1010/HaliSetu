@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { getPayments } from '../../lib/payments'
 import { mockProperties } from '../../features/citizen/mockProperties'
 import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
@@ -26,6 +27,7 @@ export function CitizenDashboard() {
   const status =
     outstanding <= 0 ? 'paid' : outstanding < property.assessedTax ? 'due' : 'overdue'
 
+  const txList = [...property.transactions, ...getPayments(property.propertyId)]
   const statusLabel =
     status === 'paid' ? t.statusPaid : status === 'due' ? t.statusDue : t.statusOverdue
   const statusColor =
@@ -116,10 +118,10 @@ export function CitizenDashboard() {
         <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
           <h2 className="text-lg font-semibold">{t.quickActions}</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <button onClick={() => action(t.payTax)} className="min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">
+            <button onClick={() => navigate('/citizen/payment')} className="min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">
               {t.payTax}
             </button>
-            <button onClick={() => action(t.history)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+            <button onClick={() => document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.history}
             </button>
             <button onClick={() => action(t.receipt)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
@@ -134,14 +136,19 @@ export function CitizenDashboard() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+        <section id="history" className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
           <h2 className="text-lg font-semibold">{t.paymentHistory}</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {property.transactions.length === 0 && <li>No transactions</li>}
-            {property.transactions.map((tx) => (
+            {txList.length === 0 && <li>No transactions</li>}
+            {txList.map((tx: { id?: string; transactionId?: string; date: string; amount: number; status?: string }) => (
               <li key={tx.id} className="flex justify-between border-b border-[#D3D1C7] pb-2">
-                <span>{tx.date} · {tx.id}</span>
-                <span>₹{tx.amount} · {tx.status}</span>
+                <span>{tx.date || tx.date} · {tx.id || tx.transactionId}</span>
+                <span>
+                  ₹{tx.amount} · {tx.status || 'Paid'}{' '}
+                  <button className="text-[#0F6E56] underline" onClick={() => navigate(`/citizen/receipt/${tx.id || tx.transactionId}`)}>
+                    Receipt
+                  </button>
+                </span>
               </li>
             ))}
           </ul>
