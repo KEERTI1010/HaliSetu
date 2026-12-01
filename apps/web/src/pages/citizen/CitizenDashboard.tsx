@@ -127,10 +127,10 @@ export function CitizenDashboard() {
             <button onClick={() => action(t.receipt)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.receipt}
             </button>
-            <button onClick={() => action(t.correction)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+            <button onClick={() => navigate('/citizen/correction')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.correction}
             </button>
-            <button onClick={() => action(t.help)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+            <button onClick={() => navigate('/citizen/help')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.help}
             </button>
           </div>
