@@ -15,15 +15,27 @@ export function CitizenDashboard() {
   const t = dashboardTranslations[lang]
 
   const verifiedId = sessionStorage.getItem('verifiedPropertyId')
-  const [selectedId, setSelectedId] = useState<string>(verifiedId || mockProperties[0].propertyId)
 
-  const property = mockProperties.find((p) => p.propertyId === selectedId) || mockProperties[0]
+  const verifiedProperty = useMemo(() => {
+    if (!verifiedId) return null
+    return mockProperties.find((p) => p.propertyId === verifiedId) || null
+  }, [verifiedId])
 
-  const outstanding = property.assessedTax - property.paidAmount
+  const [selectedId, setSelectedId] = useState<string>(verifiedProperty?.propertyId || '')
+
+  const property = useMemo(() => {
+    return mockProperties.find((p) => p.propertyId === selectedId) || null
+  }, [selectedId])
+
+  const outstanding = (property?.assessedTax ?? 0) - (property?.paidAmount ?? 0)
   const status =
-    outstanding <= 0 ? 'paid' : outstanding < property.assessedTax ? 'due' : 'overdue'
+    !property ? 'paid' : outstanding <= 0 ? 'paid' : outstanding < (property.assessedTax ?? 0) ? 'due' : 'overdue'
 
-  const txList = useMemo<TxItem[]>(() => [...property.transactions, ...getPayments(property.propertyId)], [property])
+  const txList = useMemo<TxItem[]>(() => {
+    if (!property) return []
+    return [...property.transactions, ...getPayments(property.propertyId)]
+  }, [property])
+
   const statusLabel =
     status === 'paid' ? t.statusPaid : status === 'due' ? t.statusDue : t.statusOverdue
   const statusColor =
@@ -38,10 +50,13 @@ export function CitizenDashboard() {
   useEffect(() => {
     if (!verifiedId) {
       navigate('/citizen/lookup')
+    } else if (!verifiedProperty) {
+      sessionStorage.removeItem('verifiedPropertyId')
+      navigate('/citizen/lookup')
     }
-  }, [verifiedId, navigate])
+  }, [verifiedId, verifiedProperty, navigate])
 
-  if (!verifiedId) return null
+  if (!verifiedId || !verifiedProperty || !property) return null
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A]">
