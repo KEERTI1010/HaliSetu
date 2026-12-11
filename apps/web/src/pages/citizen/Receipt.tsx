@@ -11,17 +11,50 @@ interface PaymentRecord {
   financialYear: string
 }
 
+function findMockTransaction(transactionId: string): { record: PaymentRecord; property: typeof mockProperties[0] } | null {
+  for (const prop of mockProperties) {
+    const tx = prop.transactions.find((t) => t.id === transactionId)
+    if (tx) {
+      return {
+        record: {
+          transactionId: tx.id,
+          propertyId: prop.propertyId,
+          amount: tx.amount,
+          method: 'Demo Payment',
+          date: tx.date,
+          financialYear: '2026-27',
+        },
+        property: prop,
+      }
+    }
+  }
+  return null
+}
+
 export function Receipt() {
   const { transactionId } = useParams()
   const navigate = useNavigate()
-  const record = useMemo<PaymentRecord | null>(() => {
+  const { record, property } = useMemo(() => {
+    if (!transactionId) return { record: null, property: null }
+
+    // First check localStorage for dynamic payments
     const all: PaymentRecord[] = JSON.parse(localStorage.getItem('hallisetu_payments') || '[]')
-    return all.find((p) => p.transactionId === transactionId) || null
+    const localRecord = all.find((p) => p.transactionId === transactionId)
+    if (localRecord) {
+      const prop = mockProperties.find((p) => p.propertyId === localRecord.propertyId) || null
+      return { record: localRecord, property: prop }
+    }
+
+    // Then check mock transactions
+    const mockResult = findMockTransaction(transactionId)
+    if (mockResult) {
+      return { record: mockResult.record, property: mockResult.property }
+    }
+
+    return { record: null, property: null }
   }, [transactionId])
 
   if (!record) return <div className="p-6">Receipt not found.</div>
-
-  const property = mockProperties.find((p) => p.propertyId === record.propertyId)
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A] p-4 flex items-center justify-center">

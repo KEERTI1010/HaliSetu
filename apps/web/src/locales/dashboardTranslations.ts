@@ -28,6 +28,7 @@ export const dashboardTranslations: Record<Lang, {
   demoLabel: string
   comingSoon: string
   noVerification: string
+  noTransactions: string
 }> = {
   en: {
     welcome: 'Welcome to HalliSetu',
@@ -57,6 +58,7 @@ export const dashboardTranslations: Record<Lang, {
     demoLabel: 'Demo data · Simulated payment',
     comingSoon: 'Coming soon',
     noVerification: 'Please verify your property first.',
+    noTransactions: 'No transactions',
   },
   kn: {
     welcome: 'HalliSetu ಗೆ ಸ್ವಾಗತ',
@@ -86,6 +88,7 @@ export const dashboardTranslations: Record<Lang, {
     demoLabel: 'ಡೆಮೊ ಡೇಟಾ · ಸಿಮ್ಯುಲೇಟೆಡ್ ಪಾವತಿ',
     comingSoon: 'ಶೀಘ್ರದಲ್ಲಿ',
     noVerification: 'ದಯವಿಟ್ಟು ಮೊದಲು ಆಸ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    noTransactions: 'ಹسابیں ಇಲ್ಲ',
   },
   hi: {
     welcome: 'HalliSetu में आपका स्वागत है',
@@ -115,5 +118,6 @@ export const dashboardTranslations: Record<Lang, {
     demoLabel: 'डेमो डेटा · सिम्युलेटेड भुगतान',
     comingSoon: 'जल्द आ रहा है',
     noVerification: 'कृपया पहले अपनी संपत्ति सत्यापित करें।',
+    noTransactions: 'कोई लेनदेन नहीं',
   },
 }

@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getPayments } from '../../lib/payments'
-import { mockProperties } from '../../features/citizen/mockProperties'
+import { mockProperties, type Transaction } from '../../features/citizen/mockProperties'
 import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
 import { langLabels } from '../../locales/translations'
+import type { PaymentRecord } from '../../lib/payments'
+
+type TxItem = Transaction | PaymentRecord
 
 export function CitizenDashboard() {
   const navigate = useNavigate()
@@ -14,6 +17,24 @@ export function CitizenDashboard() {
   const verifiedId = sessionStorage.getItem('verifiedPropertyId')
   const [selectedId, setSelectedId] = useState<string>(verifiedId || mockProperties[0].propertyId)
 
+  const property = mockProperties.find((p) => p.propertyId === selectedId) || mockProperties[0]
+
+  const outstanding = property.assessedTax - property.paidAmount
+  const status =
+    outstanding <= 0 ? 'paid' : outstanding < property.assessedTax ? 'due' : 'overdue'
+
+  const txList = useMemo<TxItem[]>(() => [...property.transactions, ...getPayments(property.propertyId)], [property])
+  const statusLabel =
+    status === 'paid' ? t.statusPaid : status === 'due' ? t.statusDue : t.statusOverdue
+  const statusColor =
+    status === 'paid' ? 'text-[#0F6E56]' : status === 'due' ? 'text-[#A65E00]' : 'text-red-600'
+
+  const latestTransactionId = useMemo(() => {
+    if (txList.length === 0) return null
+    const latest = txList[txList.length - 1]
+    return 'id' in latest ? latest.id : 'transactionId' in latest ? latest.transactionId : null
+  }, [txList])
+
   useEffect(() => {
     if (!verifiedId) {
       navigate('/citizen/lookup')
@@ -21,19 +42,6 @@ export function CitizenDashboard() {
   }, [verifiedId, navigate])
 
   if (!verifiedId) return null
-
-  const property = mockProperties.find((p) => p.propertyId === selectedId) || mockProperties[0]
-  const outstanding = property.assessedTax - property.paidAmount
-  const status =
-    outstanding <= 0 ? 'paid' : outstanding < property.assessedTax ? 'due' : 'overdue'
-
-  const txList = [...property.transactions, ...getPayments(property.propertyId)]
-  const statusLabel =
-    status === 'paid' ? t.statusPaid : status === 'due' ? t.statusDue : t.statusOverdue
-  const statusColor =
-    status === 'paid' ? 'text-[#0F6E56]' : status === 'due' ? 'text-[#A65E00]' : 'text-red-600'
-
-  const action = (label: string) => alert(`${label} — ${t.comingSoon}`)
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A]">
@@ -124,7 +132,17 @@ export function CitizenDashboard() {
             <button onClick={() => document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.history}
             </button>
-            <button onClick={() => action(t.receipt)} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+            <button
+              onClick={() => {
+                if (latestTransactionId) {
+                  navigate(`/citizen/receipt/${latestTransactionId}`)
+                } else {
+                  alert(`${t.receipt} — ${t.comingSoon}`)
+                }
+              }}
+              disabled={!latestTransactionId}
+              className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
               {t.receipt}
             </button>
             <button onClick={() => navigate('/citizen/correction')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
@@ -139,18 +157,30 @@ export function CitizenDashboard() {
         <section id="history" className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
           <h2 className="text-lg font-semibold">{t.paymentHistory}</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {txList.length === 0 && <li>No transactions</li>}
-            {txList.map((tx: { id?: string; transactionId?: string; date: string; amount: number; status?: string }) => (
-              <li key={tx.id} className="flex justify-between border-b border-[#D3D1C7] pb-2">
-                <span>{tx.date || tx.date} · {tx.id || tx.transactionId}</span>
-                <span>
-                  ₹{tx.amount} · {tx.status || 'Paid'}{' '}
-                  <button className="text-[#0F6E56] underline" onClick={() => navigate(`/citizen/receipt/${tx.id || tx.transactionId}`)}>
-                    Receipt
-                  </button>
-                </span>
-              </li>
-            ))}
+            {txList.length === 0 && <li>{t.noTransactions || 'No transactions'}</li>}
+            {txList.map((tx: TxItem, index: number) => {
+              const txKey = 'id' in tx ? tx.id : 'transactionId' in tx ? tx.transactionId : `tx-${index}`
+              const txId = 'id' in tx ? tx.id : 'transactionId' in tx ? tx.transactionId : null
+              const txDate = tx.date
+              const txAmount = tx.amount
+              const txStatus = 'status' in tx ? tx.status : 'Paid'
+              return (
+                <li key={txKey} className="flex justify-between border-b border-[#D3D1C7] pb-2">
+                  <span>{txDate} · {txId}</span>
+                  <span>
+                    ₹{txAmount} · {txStatus}{' '}
+                    <button
+                      className="text-[#0F6E56] underline"
+                      onClick={() => {
+                        if (txId) navigate(`/citizen/receipt/${txId}`)
+                      }}
+                    >
+                      Receipt
+                    </button>
+                  </span>
+                </li>
+              )
+            })}
           </ul>
           <p className="mt-2 text-xs text-[#5F5E5A]">{t.demoLabel}</p>
         </section>
