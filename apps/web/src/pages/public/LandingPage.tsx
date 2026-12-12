@@ -11,9 +11,10 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { translations, langLabels, type Lang } from '../../locales/translations'
+import { useLanguage } from '../../context/LanguageContext.tsx'
 
 export function LandingPage() {
-  const [lang, setLang] = useState<Lang>('en')
+  const { lang, setLang } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const t = translations[lang]
   const navigate = useNavigate()

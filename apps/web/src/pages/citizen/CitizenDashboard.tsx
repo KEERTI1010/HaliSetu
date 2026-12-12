@@ -6,12 +6,13 @@ import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
 import { langLabels } from '../../locales/translations'
 import type { PaymentRecord } from '../../lib/payments'
+import { useLanguage } from '../../context/LanguageContext.tsx'
 
 type TxItem = Transaction | PaymentRecord
 
 export function CitizenDashboard() {
   const navigate = useNavigate()
-  const [lang, setLang] = useState<Lang>('en')
+  const { lang, setLang } = useLanguage()
   const t = dashboardTranslations[lang]
 
   const verifiedId = sessionStorage.getItem('verifiedPropertyId')
