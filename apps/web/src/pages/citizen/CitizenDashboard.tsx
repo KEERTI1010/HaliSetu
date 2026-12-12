@@ -48,6 +48,23 @@ export function CitizenDashboard() {
     return 'id' in latest ? latest.id : 'transactionId' in latest ? latest.transactionId : null
   }, [txList])
 
+  const historyRef = useRef<HTMLElement | null>(null)
+  const [historyHighlighted, setHistoryHighlighted] = useState(false)
+  const historyHighlightTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (historyHighlightTimer.current) window.clearTimeout(historyHighlightTimer.current)
+    }
+  }, [])
+
+  const handleViewHistory = () => {
+    historyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setHistoryHighlighted(true)
+    if (historyHighlightTimer.current) window.clearTimeout(historyHighlightTimer.current)
+    historyHighlightTimer.current = window.setTimeout(() => setHistoryHighlighted(false), 1600)
+  }
+
   useEffect(() => {
     if (!verifiedId) {
       navigate('/citizen/lookup')
@@ -145,7 +162,7 @@ export function CitizenDashboard() {
             <button onClick={() => navigate('/citizen/payment')} className="min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">
               {t.payTax}
             </button>
-            <button onClick={() => document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+            <button onClick={handleViewHistory} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.history}
             </button>
             <button
@@ -170,7 +187,7 @@ export function CitizenDashboard() {
           </div>
         </section>
 
-        <section id="history" className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+        <section ref={historyRef} id="history" className={`rounded-2xl border border-[#D3D1C7] bg-white p-5 transition-shadow duration-300 ${historyHighlighted ? 'ring-2 ring-[#0F6E56]' : ''}`}>
           <h2 className="text-lg font-semibold">{t.paymentHistory}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {txList.length === 0 && <li>{t.noTransactions || 'No transactions'}</li>}
