@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ClipboardList, MoreHorizontal } from 'lucide-react'
 import { employees } from '../../features/employee/mockEmployeeData'
@@ -7,7 +7,11 @@ import { SyncBanner } from '../../features/employee/SyncBanner'
 import { EmployeeBottomNav } from '../../features/employee/EmployeeBottomNav'
 import { ComingSoon } from '../../features/employee/ComingSoon'
 import { EmployeeTodayPage } from './EmployeeTodayPage'
-import { EmployeeScanPage } from './EmployeeScanPage'
+
+// Lazy-loaded so the QR scanning library is only downloaded on the Scan tab.
+const EmployeeScanPage = lazy(() =>
+  import('./EmployeeScanPage').then((m) => ({ default: m.EmployeeScanPage })),
+)
 
 export function EmployeePage() {
   const [currentEmployeeId, setCurrentEmployeeId] = useState(employees[0].id)
@@ -27,7 +31,20 @@ export function EmployeePage() {
       <main className="mx-auto max-w-3xl px-4 pb-28 pt-4">
         <Routes>
           <Route index element={<EmployeeTodayPage employee={currentEmployee} />} />
-          <Route path="scan" element={<EmployeeScanPage employee={currentEmployee} />} />
+          <Route
+            path="scan"
+            element={
+              <Suspense
+                fallback={
+                  <div className="rounded-2xl border border-[#D3D1C7] bg-white p-6 text-center text-sm text-[#5F5E5A]">
+                    Loading scanner…
+                  </div>
+                }
+              >
+                <EmployeeScanPage employee={currentEmployee} />
+              </Suspense>
+            }
+          />
           <Route
             path="visits"
             element={
