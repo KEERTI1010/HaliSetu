@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   getPropertyInfo,
   getVisitsForEmployee,
@@ -7,6 +8,7 @@ import {
 } from './mockEmployeeData'
 import { SummaryCards } from './SummaryCards'
 import { PriorityBadge, VisitStatusBadge } from './VisitBadges'
+import { PropertyDetailPanel } from './PropertyDetailPanel'
 
 interface SupervisorOverviewProps {
   employees: Employee[]
@@ -14,6 +16,8 @@ interface SupervisorOverviewProps {
 }
 
 export function SupervisorOverview({ employees, visits }: SupervisorOverviewProps) {
+  const [selectedVisitId, setSelectedVisitId] = useState<string | null>(null)
+
   const teamSummary = summarizeVisits(visits)
   const collectors = employees.filter((e) => e.role === 'Bill Collector')
 
@@ -26,6 +30,8 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
       collector: employees.find((e) => e.id === visit.collectorId),
     }))
     .filter((row) => row.info && row.collector)
+
+  const selectedRow = assignmentRows.find((row) => row.visit.id === selectedVisitId)
 
   return (
     <div className="space-y-4">
@@ -43,7 +49,8 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
         <p className="mt-1 text-[#2C2C2A]">
           Supervisors see team activity and assignment status here. Owner and tax details are
           visible only to the assigned Bill Collector. This is an illustrative front-end demo
-          restriction — it is not real security or authentication.
+          restriction — it is not real security or authentication. Select any assignment below to
+          open its restricted summary.
         </p>
       </div>
 
@@ -86,26 +93,39 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
         <h2 className="font-semibold">Today&apos;s assignments</h2>
         <div className="mt-2 space-y-3">
           {assignmentRows.map(({ visit, info, collector }) => (
-            <div
+            <button
               key={visit.id}
-              className="rounded-2xl border border-[#D3D1C7] bg-white p-4"
+              type="button"
+              onClick={() => setSelectedVisitId(visit.id)}
+              aria-haspopup="dialog"
+              className="w-full rounded-2xl border border-[#D3D1C7] bg-white p-4 text-left hover:border-[#0F6E56]"
             >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="font-semibold">{info!.propertyId}</p>
-                  <p className="text-sm text-[#5F5E5A]">
+              <span className="flex flex-wrap items-start justify-between gap-2">
+                <span>
+                  <span className="block font-semibold">{info!.propertyId}</span>
+                  <span className="block text-sm text-[#5F5E5A]">
                     {info!.ward} · Assigned to {collector!.name}
-                  </p>
-                </div>
+                  </span>
+                </span>
                 <PriorityBadge priority={visit.priority} />
-              </div>
-              <div className="mt-2">
+              </span>
+              <span className="mt-2 block">
                 <VisitStatusBadge status={visit.visitStatus} />
-              </div>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       </section>
+
+      {selectedRow && (
+        <PropertyDetailPanel
+          visit={selectedRow.visit}
+          property={selectedRow.info!}
+          collectorName={selectedRow.collector!.name}
+          restricted
+          onClose={() => setSelectedVisitId(null)}
+        />
+      )}
     </div>
   )
 }
