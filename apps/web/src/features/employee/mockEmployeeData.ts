@@ -146,6 +146,22 @@ const extraProperties: EmployeePropertyInfo[] = [
     paidAmount: 1900,
     dueDate: '2026-12-31',
   },
+  {
+    // Intentionally NOT in assignedVisits: a known Demo Halli property outside
+    // the Suresh/Priya team scope, used to test supervisor scope denial.
+    propertyId: 'HS-DEMO-1009',
+    ownerName: 'Gopal Patil',
+    address: 'House 52, Station Road, Demo Halli',
+    ward: 'Ward 2',
+    propertyType: 'Residential',
+    areaSqFt: 1150,
+    village: 'Demo Halli',
+    taluk: 'Bantwal',
+    district: 'Dakshina Kannada',
+    assessedTax: 2750,
+    paidAmount: 0,
+    dueDate: '2026-12-31',
+  },
 ]
 
 export function getPropertyInfo(propertyId: string): EmployeePropertyInfo | null {
