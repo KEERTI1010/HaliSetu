@@ -29,6 +29,12 @@ export const dashboardTranslations: Record<Lang, {
   comingSoon: string
   noVerification: string
   noTransactions: string
+  dueDate: string
+  receiptLink: string
+  propertyTypes: {
+    residential: string
+    commercial: string
+  }
 }> = {
   en: {
     welcome: 'Welcome to HalliSetu',
@@ -59,6 +65,12 @@ export const dashboardTranslations: Record<Lang, {
     comingSoon: 'Coming soon',
     noVerification: 'Please verify your property first.',
     noTransactions: 'No transactions',
+    dueDate: 'Due date',
+    receiptLink: 'Receipt',
+    propertyTypes: {
+      residential: 'Residential',
+      commercial: 'Commercial',
+    },
   },
   kn: {
     welcome: 'HalliSetu ಗೆ ಸ್ವಾಗತ',
@@ -88,7 +100,13 @@ export const dashboardTranslations: Record<Lang, {
     demoLabel: 'ಡೆಮೊ ಡೇಟಾ · ಸಿಮ್ಯುಲೇಟೆಡ್ ಪಾವತಿ',
     comingSoon: 'ಶೀಘ್ರದಲ್ಲಿ',
     noVerification: 'ದಯವಿಟ್ಟು ಮೊದಲು ಆಸ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
-    noTransactions: 'ಹسابیں ಇಲ್ಲ',
+    noTransactions: 'ವಹಿವಾಟುಗಳಿಲ್ಲ',
+    dueDate: 'ಅಂತಿಮ ದಿನಾಂಕ',
+    receiptLink: 'ರಸೀದಿ',
+    propertyTypes: {
+      residential: 'ವಸತಿ',
+      commercial: 'ವಾಣಿಜ್ಯ',
+    },
   },
   hi: {
     welcome: 'HalliSetu में आपका स्वागत है',
@@ -119,5 +137,11 @@ export const dashboardTranslations: Record<Lang, {
     comingSoon: 'जल्द आ रहा है',
     noVerification: 'कृपया पहले अपनी संपत्ति सत्यापित करें।',
     noTransactions: 'कोई लेनदेन नहीं',
+    dueDate: 'अंतिम तिथि',
+    receiptLink: 'रसीद',
+    propertyTypes: {
+      residential: 'आवासीय',
+      commercial: 'व्यावसायिक',
+    },
   },
 }
