@@ -21,8 +21,8 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
   const teamSummary = summarizeVisits(visits)
   const collectors = employees.filter((e) => e.role === 'Bill Collector')
 
-  // Assignment overview only: property ID, ward, collector, priority and
-  // status. Owner and tax details stay with the assigned Bill Collector.
+  // Team assignments: property, ward, owning collector, priority and status.
+  // Selecting a row opens the full property details for review.
   const assignmentRows = visits
     .map((visit) => ({
       visit,
@@ -45,12 +45,13 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
       <SummaryCards summary={teamSummary} />
 
       <div className="rounded-2xl border border-[#D3D1C7] bg-[#FDF6E9] p-4 text-sm">
-        <p className="font-semibold text-[#A65E00]">Demo access boundary</p>
+        <p className="font-semibold text-[#A65E00]">Supervisor access (demo)</p>
         <p className="mt-1 text-[#2C2C2A]">
-          Supervisors see team activity and assignment status here. Owner and tax details are
-          visible only to the assigned Bill Collector. This is an illustrative front-end demo
-          restriction — it is not real security or authentication. Select any assignment below to
-          open its restricted summary.
+          Manjunath R. heads the Bill Collector team and can open full details for every
+          team-assigned property below. Supervisors cannot modify tax assessments or payment
+          records, and visit outcomes are recorded by the assigned Bill Collector. Front-end demo
+          authorization only — not production security. Select any assignment to open its full
+          details.
         </p>
       </div>
 
@@ -122,7 +123,7 @@ export function SupervisorOverview({ employees, visits }: SupervisorOverviewProp
           visit={selectedRow.visit}
           property={selectedRow.info!}
           collectorName={selectedRow.collector!.name}
-          restricted
+          canRecordVisit={false}
           onClose={() => setSelectedVisitId(null)}
         />
       )}

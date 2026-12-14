@@ -262,8 +262,8 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
           Point the camera at a property QR code, or type the Property ID below.
         </p>
         <p className="mt-1 text-xs text-[#5F5E5A]">
-          Demo authorization only: Bill Collectors can open only properties assigned to them;
-          Supervisors see restricted details. This is not production security.
+          Demo authorization only: Bill Collectors can open only their own assigned properties;
+          the Supervisor can open any team-assigned property. This is not production security.
         </p>
       </div>
 
@@ -418,7 +418,7 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
           visit={result.visit}
           property={result.property}
           collectorName={result.collectorName}
-          restricted={isSupervisor}
+          canRecordVisit={!isSupervisor}
           onClose={clearResult}
         />
       )}
