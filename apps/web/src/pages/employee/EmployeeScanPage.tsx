@@ -22,7 +22,7 @@ type CameraState = 'off' | 'starting' | 'on'
 type ScanResult =
   | { kind: 'none' }
   | { kind: 'invalid'; message: string }
-  | { kind: 'denied'; propertyId: string }
+  | { kind: 'denied'; title: string; message: string }
   | {
       kind: 'success'
       visit: AssignedVisit
@@ -113,7 +113,7 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
         if (!info) {
           setResult({
             kind: 'invalid',
-            message: `No property found for ID ${propertyId}. Check the QR code or ID and try again.`,
+            message: `Property ${propertyId} does not exist in Demo Halli records. Check the QR code or ID and try again.`,
           })
         } else if (currentEmployee.role === 'Supervisor') {
           const visit = assignedVisits.find((v) => v.propertyId === propertyId)
@@ -127,8 +127,9 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
             })
           } else {
             setResult({
-              kind: 'invalid',
-              message: `No assignment found for ${propertyId}.`,
+              kind: 'denied',
+              title: 'No Team Assignment',
+              message: `Property ${propertyId} exists, but it is not assigned to any Bill Collector on your team, so it is outside your supervised assignments. Supervisors can open only team-assigned properties. (Demo authorization — not production security.)`,
             })
           }
         } else {
@@ -143,7 +144,20 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
               collectorName: currentEmployee.name,
             })
           } else {
-            setResult({ kind: 'denied', propertyId })
+            const otherVisit = assignedVisits.find((v) => v.propertyId === propertyId)
+            setResult(
+              otherVisit
+                ? {
+                    kind: 'denied',
+                    title: 'Access Denied',
+                    message: `Property ${propertyId} is assigned to another employee, so its details are hidden. Bill Collectors can open only their own assigned properties. (Demo authorization — not production security.)`,
+                  }
+                : {
+                    kind: 'denied',
+                    title: 'Access Denied',
+                    message: `Property ${propertyId} is not assigned to you, so its details are hidden. Bill Collectors can open only their own assigned properties. (Demo authorization — not production security.)`,
+                  },
+            )
           }
         }
       }
@@ -396,13 +410,9 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
         <div role="alert" className="rounded-2xl border border-amber-200 bg-[#FDF6E9] p-4">
           <p className="flex items-center gap-2 font-semibold text-[#A65E00]">
             <Lock size={18} aria-hidden="true" />
-            Access denied
+            {result.title}
           </p>
-          <p className="mt-1 text-sm">
-            Property {result.propertyId} is not assigned to you, so its details are hidden. Bill
-            Collectors can open only their own assigned properties. (Demo authorization — not
-            production security.)
-          </p>
+          <p className="mt-1 text-sm">{result.message}</p>
           <button
             type="button"
             onClick={clearResult}
