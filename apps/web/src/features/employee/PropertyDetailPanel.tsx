@@ -8,8 +8,8 @@ interface PropertyDetailPanelProps {
   property: EmployeePropertyInfo
   collectorName: string
   onClose: () => void
-  // Supervisor mode: hides owner and tax details (illustrative demo restriction).
-  restricted?: boolean
+  // Visit outcomes are recorded by Bill Collectors; supervisors pass false for review-only access.
+  canRecordVisit?: boolean
 }
 
 export function PropertyDetailPanel({
@@ -17,7 +17,7 @@ export function PropertyDetailPanel({
   property,
   collectorName,
   onClose,
-  restricted = false,
+  canRecordVisit = true,
 }: PropertyDetailPanelProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -52,9 +52,7 @@ export function PropertyDetailPanel({
             <h2 id="property-detail-title" className="text-lg font-semibold">
               {property.propertyId}
             </h2>
-            <p className="text-sm text-[#5F5E5A]">
-              {restricted ? `${property.ward} · ${collectorName}` : property.ownerName}
-            </p>
+            <p className="text-sm text-[#5F5E5A]">{property.ownerName}</p>
           </div>
           <button
             type="button"
@@ -71,7 +69,7 @@ export function PropertyDetailPanel({
             <VisitStatusBadge status={visit.visitStatus} />
             <PriorityBadge priority={visit.priority} />
           </div>
-          {!restricted && visit.priorityReason && (
+          {visit.priorityReason && (
             <p className="mt-2 text-sm text-[#2C2C2A]">{visit.priorityReason}</p>
           )}
           <p className="mt-2 text-sm text-[#5F5E5A]">
@@ -79,69 +77,57 @@ export function PropertyDetailPanel({
           </p>
         </div>
 
-        {restricted ? (
-          <div className="mt-4 rounded-2xl border border-amber-200 bg-[#FDF6E9] p-4 text-sm">
-            <p className="font-semibold text-[#A65E00]">Restricted in Supervisor view</p>
-            <p className="mt-1">
-              Owner and tax details are hidden here and visible only to the assigned Bill
-              Collector. This is an illustrative demo restriction — not real security.
-            </p>
+        <h3 className="mt-5 font-semibold">Property details</h3>
+        <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+          <div>
+            <dt className="text-[#5F5E5A]">Owner</dt>
+            <dd>{property.ownerName}</dd>
           </div>
-        ) : (
-          <>
-            <h3 className="mt-5 font-semibold">Property details</h3>
-            <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
-              <div>
-                <dt className="text-[#5F5E5A]">Owner</dt>
-                <dd>{property.ownerName}</dd>
-              </div>
-              <div>
-                <dt className="text-[#5F5E5A]">Address</dt>
-                <dd>{property.address}</dd>
-              </div>
-              <div>
-                <dt className="text-[#5F5E5A]">Ward</dt>
-                <dd>{property.ward}</dd>
-              </div>
-              <div>
-                <dt className="text-[#5F5E5A]">Property type</dt>
-                <dd>{property.propertyType}</dd>
-              </div>
-              <div>
-                <dt className="text-[#5F5E5A]">Area</dt>
-                <dd>{property.areaSqFt} sq ft</dd>
-              </div>
-              <div>
-                <dt className="text-[#5F5E5A]">Location</dt>
-                <dd>
-                  {property.village}, {property.taluk}, {property.district}
-                </dd>
-              </div>
-            </dl>
+          <div>
+            <dt className="text-[#5F5E5A]">Address</dt>
+            <dd>{property.address}</dd>
+          </div>
+          <div>
+            <dt className="text-[#5F5E5A]">Ward</dt>
+            <dd>{property.ward}</dd>
+          </div>
+          <div>
+            <dt className="text-[#5F5E5A]">Property type</dt>
+            <dd>{property.propertyType}</dd>
+          </div>
+          <div>
+            <dt className="text-[#5F5E5A]">Area</dt>
+            <dd>{property.areaSqFt} sq ft</dd>
+          </div>
+          <div>
+            <dt className="text-[#5F5E5A]">Location</dt>
+            <dd>
+              {property.village}, {property.taluk}, {property.district}
+            </dd>
+          </div>
+        </dl>
 
-            <h3 className="mt-5 font-semibold">Tax summary (FY 2026-27)</h3>
-            <div className="mt-2 grid grid-cols-3 gap-3 rounded-2xl border border-[#D3D1C7] p-4 text-center">
-              <div>
-                <p className="text-xs text-[#5F5E5A]">Assessed</p>
-                <p className="font-bold">₹{property.assessedTax}</p>
-              </div>
-              <div>
-                <p className="text-xs text-[#5F5E5A]">Paid</p>
-                <p className="font-bold">₹{property.paidAmount}</p>
-              </div>
-              <div>
-                <p className="text-xs text-[#5F5E5A]">Outstanding</p>
-                <p className="font-bold">₹{outstanding}</p>
-              </div>
-            </div>
-            {property.dueDate && (
-              <p className="mt-2 text-xs text-[#5F5E5A]">Due date: {property.dueDate}</p>
-            )}
-          </>
+        <h3 className="mt-5 font-semibold">Tax summary (FY 2026-27)</h3>
+        <div className="mt-2 grid grid-cols-3 gap-3 rounded-2xl border border-[#D3D1C7] p-4 text-center">
+          <div>
+            <p className="text-xs text-[#5F5E5A]">Assessed</p>
+            <p className="font-bold">₹{property.assessedTax}</p>
+          </div>
+          <div>
+            <p className="text-xs text-[#5F5E5A]">Paid</p>
+            <p className="font-bold">₹{property.paidAmount}</p>
+          </div>
+          <div>
+            <p className="text-xs text-[#5F5E5A]">Outstanding</p>
+            <p className="font-bold">₹{outstanding}</p>
+          </div>
+        </div>
+        {property.dueDate && (
+          <p className="mt-2 text-xs text-[#5F5E5A]">Due date: {property.dueDate}</p>
         )}
 
         <div className="mt-6 flex gap-3">
-          {!restricted && (
+          {canRecordVisit && (
             <button
               type="button"
               disabled
@@ -154,18 +140,18 @@ export function PropertyDetailPanel({
             type="button"
             onClick={onClose}
             className={
-              restricted
-                ? 'min-h-12 flex-1 rounded-xl bg-[#0F6E56] px-4 font-medium text-white hover:bg-[#085041]'
-                : 'min-h-12 flex-1 rounded-xl border border-[#D3D1C7] px-4 font-medium hover:border-[#0F6E56]'
+              canRecordVisit
+                ? 'min-h-12 flex-1 rounded-xl border border-[#D3D1C7] px-4 font-medium hover:border-[#0F6E56]'
+                : 'min-h-12 flex-1 rounded-xl bg-[#0F6E56] px-4 font-medium text-white hover:bg-[#085041]'
             }
           >
             Close
           </button>
         </div>
         <p className="mt-3 text-xs text-[#5F5E5A] text-center">
-          {restricted
-            ? 'Demo panel — supervisors can review assignment status only. Recording visit outcomes is a Bill Collector action in a later phase.'
-            : 'Demo details panel — recording a visit outcome opens in a later phase. Nothing is saved in this prototype.'}
+          {canRecordVisit
+            ? 'Demo details panel — recording a visit outcome opens in a later phase. Nothing is saved in this prototype.'
+            : 'Supervisor review — full details are visible, but tax assessments and payment records cannot be modified here. Visit outcomes are recorded by the assigned Bill Collector.'}
         </p>
       </div>
     </div>
