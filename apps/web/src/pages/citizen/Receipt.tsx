@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { mockProperties } from '../../features/citizen/mockProperties'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { formatDateForLang } from '../../locales/translations'
+import { receiptTranslations } from '../../locales/citizenPageTranslations'
 
 interface PaymentRecord {
   transactionId: string
@@ -31,9 +34,22 @@ function findMockTransaction(transactionId: string): { record: PaymentRecord; pr
   return null
 }
 
+type ReceiptText = (typeof receiptTranslations)['en']
+
+function localizeMethod(method: string, t: ReceiptText): string {
+  if (method === 'Demo Payment') return t.demoPayment
+  if (method.includes('UPI')) return t.methods.upi
+  if (method.includes('Card')) return t.methods.card
+  if (method.includes('Net Banking')) return t.methods.netBanking
+  if (method.includes('Wallet')) return t.methods.wallet
+  return method
+}
+
 export function Receipt() {
   const { transactionId } = useParams()
   const navigate = useNavigate()
+  const { lang } = useLanguage()
+  const t = receiptTranslations[lang]
   const { record, property } = useMemo(() => {
     if (!transactionId) return { record: null, property: null }
 
@@ -54,30 +70,30 @@ export function Receipt() {
     return { record: null, property: null }
   }, [transactionId])
 
-  if (!record) return <div className="p-6">Receipt not found.</div>
+  if (!record) return <div className="p-6">{t.notFound}</div>
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A] p-4 flex items-center justify-center">
       <div id="receipt" className="w-full max-w-md rounded-2xl border border-[#D3D1C7] bg-white p-6 space-y-2">
         <h1 className="text-xl font-bold text-[#0F6E56]">HalliSetu</h1>
-        <p className="text-sm text-[#5F5E5A]">Demo Receipt — Not an official government receipt</p>
+        <p className="text-sm text-[#5F5E5A]">{t.subtitle}</p>
         <hr className="my-2" />
-        <p className="text-sm">Receipt No: {record.transactionId}</p>
-        <p className="text-sm">Transaction ID: {record.transactionId}</p>
-        <p className="text-sm">Property ID: {record.propertyId}</p>
-        {property && <p className="text-sm">Owner: {property.ownerName}</p>}
-        <p className="text-sm">Amount: ₹{record.amount}</p>
-        <p className="text-sm">Method: {record.method}</p>
-        <p className="text-sm">Date: {new Date(record.date).toLocaleString()}</p>
-        <p className="text-sm">Financial Year: {record.financialYear}</p>
-        <p className="text-sm">Status: Paid</p>
-        <p className="text-xs text-[#A65E00] mt-2">Demo data · Simulated payment</p>
+        <p className="text-sm">{t.receiptNo}: {record.transactionId}</p>
+        <p className="text-sm">{t.transactionId}: {record.transactionId}</p>
+        <p className="text-sm">{t.propertyId}: {record.propertyId}</p>
+        {property && <p className="text-sm">{t.owner}: {property.ownerName}</p>}
+        <p className="text-sm">{t.amount}: ₹{record.amount}</p>
+        <p className="text-sm">{t.method}: {localizeMethod(record.method, t)}</p>
+        <p className="text-sm">{t.date}: {formatDateForLang(record.date, lang)}</p>
+        <p className="text-sm">{t.financialYear}: {record.financialYear}</p>
+        <p className="text-sm">{t.status}: {t.statusPaid}</p>
+        <p className="text-xs text-[#A65E00] mt-2">{t.disclaimer}</p>
         <div className="flex gap-3 mt-4">
           <button onClick={() => window.print()} className="flex-1 min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">
-            Download PDF
+            {t.downloadPdf}
           </button>
           <button onClick={() => navigate('/citizen/dashboard')} className="flex-1 min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
-            Back
+            {t.back}
           </button>
         </div>
       </div>

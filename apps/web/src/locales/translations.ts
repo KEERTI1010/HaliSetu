@@ -77,3 +77,23 @@ export const translations = {
     footerLinks: 'लिंक',
   },
 } as const
+
+export const localeByLang: Record<Lang, string> = {
+  en: 'en-IN',
+  kn: 'kn-IN',
+  hi: 'hi-IN',
+}
+
+// Formats an ISO date (or datetime) for the selected language.
+// Date-only values (YYYY-MM-DD) are shown without a time.
+export function formatDateForLang(value: string, lang: Lang): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value)
+  return new Intl.DateTimeFormat(
+    localeByLang[lang],
+    isDateOnly
+      ? { day: 'numeric', month: 'short', year: 'numeric' }
+      : { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' },
+  ).format(date)
+}
