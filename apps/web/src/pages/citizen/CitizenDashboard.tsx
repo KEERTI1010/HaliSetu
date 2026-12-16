@@ -4,7 +4,7 @@ import { getPayments } from '../../lib/payments'
 import { mockProperties, type Transaction } from '../../features/citizen/mockProperties'
 import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
-import { langLabels } from '../../locales/translations'
+import { langLabels, formatDateForLang } from '../../locales/translations'
 import type { PaymentRecord } from '../../lib/payments'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 
@@ -148,8 +148,8 @@ export function CitizenDashboard() {
           <h2 className="text-lg font-semibold">{t.propertyDetails}</h2>
           <dl className="mt-3 grid gap-2 sm:grid-cols-2 text-sm">
             <div><dt className="text-[#5F5E5A]">{t.owner}</dt><dd>{property.ownerName}</dd></div>
-            <div><dt className="text-[#5F5E5A]">{t.propertyType}</dt><dd>{property.propertyType}</dd></div>
-            <div><dt className="text-[#5F5E5A]">{t.ward}</dt><dd>{property.ward}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.propertyType}</dt><dd>{property.propertyType === 'Commercial' ? t.propertyTypes.commercial : property.propertyType === 'Residential' ? t.propertyTypes.residential : property.propertyType}</dd></div>
+            <div><dt className="text-[#5F5E5A]">{t.ward}</dt><dd>{t.ward} {property.ward.match(/\d+/)?.[0] ?? property.ward}</dd></div>
             <div><dt className="text-[#5F5E5A]">{t.taluk}</dt><dd>{property.taluk}</dd></div>
             <div><dt className="text-[#5F5E5A]">{t.district}</dt><dd>{property.district}</dd></div>
             <div><dt className="text-[#5F5E5A]">{t.area}</dt><dd>{property.areaSqFt}</dd></div>
@@ -197,18 +197,19 @@ export function CitizenDashboard() {
               const txDate = tx.date
               const txAmount = tx.amount
               const txStatus = 'status' in tx ? tx.status : 'Paid'
+              const txStatusLabel = txStatus === 'Paid' ? t.statusPaid : txStatus
               return (
                 <li key={txKey} className="flex justify-between border-b border-[#D3D1C7] pb-2">
-                  <span>{txDate} · {txId}</span>
+                  <span>{formatDateForLang(txDate, lang)} · {txId}</span>
                   <span>
-                    ₹{txAmount} · {txStatus}{' '}
+                    ₹{txAmount} · {txStatusLabel}{' '}
                     <button
                       className="text-[#0F6E56] underline"
                       onClick={() => {
                         if (txId) navigate(`/citizen/receipt/${txId}`)
                       }}
                     >
-                      Receipt
+                      {t.receiptLink}
                     </button>
                   </span>
                 </li>
@@ -220,7 +221,7 @@ export function CitizenDashboard() {
 
         {property.dueDate && (
           <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
-            <p className="text-sm text-[#5F5E5A]">Due date: {property.dueDate}</p>
+            <p className="text-sm text-[#5F5E5A]">{t.dueDate}: {formatDateForLang(property.dueDate, lang)}</p>
           </section>
         )}
       </main>
