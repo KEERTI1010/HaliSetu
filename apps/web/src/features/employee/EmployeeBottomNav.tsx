@@ -1,17 +1,21 @@
 import { NavLink } from 'react-router-dom'
 import { CalendarCheck, ClipboardList, MoreHorizontal, ScanLine } from 'lucide-react'
-
-const links = [
-  { to: '/employee', label: 'Today', icon: CalendarCheck, end: true },
-  { to: '/employee/scan', label: 'Scan', icon: ScanLine, end: false },
-  { to: '/employee/visits', label: 'Visits', icon: ClipboardList, end: false },
-  { to: '/employee/more', label: 'More', icon: MoreHorizontal, end: false },
-]
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 export function EmployeeBottomNav() {
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
+  const links = [
+    { to: '/employee', label: t.nav.today, icon: CalendarCheck, end: true },
+    { to: '/employee/scan', label: t.nav.scan, icon: ScanLine, end: false },
+    { to: '/employee/visits', label: t.nav.visits, icon: ClipboardList, end: false },
+    { to: '/employee/more', label: t.nav.more, icon: MoreHorizontal, end: false },
+  ]
+
   return (
     <nav
-      aria-label="Employee"
+      aria-label={t.nav.ariaLabel}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-[#D3D1C7] bg-white pb-[env(safe-area-inset-bottom)]"
     >
       <div className="mx-auto flex max-w-3xl">
