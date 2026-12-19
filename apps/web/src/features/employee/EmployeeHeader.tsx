@@ -83,8 +83,7 @@ export function EmployeeHeader({ employee, employees, onSelectEmployee }: Employ
                   </button>
                 </div>
                 <p className="mt-3 border-t border-[#D3D1C7] pt-3 text-xs text-[#5F5E5A]">
-                  Demo profile — there is no real login in this prototype. Use the “View as”
-                  switcher below to preview the Bill Collector and Supervisor screens.
+                  {t.header.demoProfileNote}
                 </p>
               </div>
             )}
@@ -96,14 +95,32 @@ export function EmployeeHeader({ employee, employees, onSelectEmployee }: Employ
             <p className="font-medium">
               {employee.name} <span className="text-[#5F5E5A]">· {employee.role}</span>
             </p>
-            <p className="text-xs text-[#5F5E5A]">Assigned ward: {employee.assignedWard}</p>
+            <p className="text-xs text-[#5F5E5A]">{t.header.assignedWardLine.replace('{ward}', employee.assignedWard)}</p>
           </div>
           <div>
             <label
-              htmlFor="employee-role-select"
+              htmlFor="employee-lang-select"
               className="block text-xs font-medium text-[#5F5E5A]"
             >
-              View as (demo)
+              Language
+            </label>
+            <select
+              id="employee-lang-select"
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              className="mt-1 min-h-12 rounded-xl border border-[#D3D1C7] bg-white px-3 text-sm"
+            >
+              {(Object.keys(langLabels) as Lang[]).map((l) => (
+                <option key={l} value={l}>
+                  {langLabels[l]}
+                </option>
+              ))}
+            </select>
+            <label
+              htmlFor="employee-role-select"
+              className="mt-2 block text-xs font-medium text-[#5F5E5A]"
+            >
+              {t.header.viewAsLabel}
             </label>
             <select
               id="employee-role-select"
