@@ -11,11 +11,15 @@ import {
 import { SummaryCards } from './SummaryCards'
 import { PropertyCard } from './PropertyCard'
 import { PropertyDetailPanel } from './PropertyDetailPanel'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 type PriorityFilter = 'All' | Priority
 type StatusFilter = 'All' | VisitStatus
 
 export function CollectorToday({ employee }: { employee: Employee }) {
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
   const [searchQuery, setSearchQuery] = useState('')
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('All')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('All')
@@ -53,9 +57,9 @@ export function CollectorToday({ employee }: { employee: Employee }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Today&apos;s visits</h1>
+        <h1 className="text-xl font-semibold">{t.collector.todayTitle}</h1>
         <p className="text-sm text-[#5F5E5A]">
-          {employee.name} · {employee.assignedWard} · Demo data · Fictional records
+          {t.collector.todaySub.replace('{name}', employee.name).replace('{ward}', employee.assignedWard)}
         </p>
       </div>
 
