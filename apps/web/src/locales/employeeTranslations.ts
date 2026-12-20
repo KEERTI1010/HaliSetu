@@ -304,11 +304,11 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
   kn: {
     header: {
       brand: 'HalliSetu',
-      employeeBadge: 'ಉದ್ಯೋಗಸ್ಥ',
-      profileAriaLabel: 'ಉದ್ಯೋಗಸ್ಥರ ಪ್ರೋಫೈಲ್',
+      employeeBadge: 'ಸಿಬ್ಬಂದಿ',
+      profileAriaLabel: 'ಸಿಬ್ಬಂದಿರ ಪ್ರೋಫೈಲ್',
       closeProfileAriaLabel: 'ಪ್ರೋಫೈಲ್ ಮುಚ್ಚಿ',
       assignedLine: 'ನಿಯೋಜಿತ: {ward}',
-      employeeIdLine: 'ಉದ್ಯೋಗಸ್ಥ ID: {id} (ಡೆಮೊ)',
+      employeeIdLine: 'ಸಿಬ್ಬಂದಿ ID: {id} (ಡೆಮೊ)',
       assignedWardLine: 'ನಿಯೋಜಿತ ವಾರ್ಡ್: {ward}',
       viewAsLabel: 'ವೀಕ್ಷಿಸಿ (ಡೆಮೊ)',
       demoProfileNote:
