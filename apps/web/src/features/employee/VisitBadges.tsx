@@ -1,3 +1,5 @@
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 import type { Priority, VisitStatus } from './mockEmployeeData'
 
 const baseBadgeClass =
@@ -16,9 +18,15 @@ const visitStatusStyles: Record<VisitStatus, string> = {
 }
 
 export function PriorityBadge({ priority }: { priority: Priority }) {
-  return <span className={`${baseBadgeClass} ${priorityStyles[priority]}`}>{priority}</span>
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
+  const label = priority === 'High' ? t.enums.priorityHigh : priority === 'Medium' ? t.enums.priorityMedium : t.enums.priorityRoutine
+  return <span className={`${baseBadgeClass} ${priorityStyles[priority]}`}>{label}</span>
 }
 
 export function VisitStatusBadge({ status }: { status: VisitStatus }) {
-  return <span className={`${baseBadgeClass} ${visitStatusStyles[status]}`}>{status}</span>
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
+  const label = status === 'Pending' ? t.enums.statusPending : status === 'In Progress' ? t.enums.statusInProgress : t.enums.statusCompleted
+  return <span className={`${baseBadgeClass} ${visitStatusStyles[status]}`}>{label}</span>
 }

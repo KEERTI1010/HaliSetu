@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { Wifi, WifiOff } from 'lucide-react'
-import { syncInfo } from './mockEmployeeData'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 export function SyncBanner() {
   // Simulated connection state for the demo only — no real syncing happens.
   const [online, setOnline] = useState(false)
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
 
   return (
     <div className={`border-b border-[#D3D1C7] ${online ? 'bg-[#E1F5EE]' : 'bg-[#FDF6E9]'}`}>
@@ -16,11 +19,12 @@ export function SyncBanner() {
             <WifiOff size={18} className="mt-0.5 shrink-0 text-[#A65E00]" aria-hidden="true" />
           )}
           <p className="text-sm">
-            <span className="font-semibold">{online ? 'Online (simulated)' : 'Offline (demo)'}</span>
+            <span className="font-semibold">{online ? t.sync.onlineLabel : t.sync.offlineLabel}</span>
             <span className="text-[#5F5E5A]">
               {' '}
-              · Last synced: {online ? 'just now (simulated)' : syncInfo.lastSyncedLabel}.{' '}
-              {syncInfo.note}
+              · {t.sync.lastSyncedPrefix}
+              {online ? 'just now (simulated)' : t.sync.lastSynced}.{' '}
+              {t.sync.note}
             </span>
           </p>
         </div>
@@ -29,7 +33,7 @@ export function SyncBanner() {
           onClick={() => setOnline((v) => !v)}
           className="min-h-12 shrink-0 rounded-full border border-[#D3D1C7] bg-white px-3 text-sm font-medium text-[#0F6E56]"
         >
-          {online ? 'Simulate offline' : 'Simulate online'}
+          {online ? t.sync.simulateOffline : t.sync.simulateOnline}
         </button>
       </div>
     </div>

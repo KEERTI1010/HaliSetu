@@ -1,12 +1,16 @@
 import { ClipboardList, Clock, CheckCircle2, Flag } from 'lucide-react'
 import type { VisitSummary } from './mockEmployeeData'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 export function SummaryCards({ summary }: { summary: VisitSummary }) {
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
   const cards = [
-    { label: 'Total assigned', value: summary.total, icon: ClipboardList, iconClass: 'text-[#0F6E56]' },
-    { label: 'Pending visits', value: summary.pending, icon: Clock, iconClass: 'text-[#A65E00]' },
-    { label: 'Completed visits', value: summary.completed, icon: CheckCircle2, iconClass: 'text-[#0F6E56]' },
-    { label: 'High-priority visits', value: summary.highPriority, icon: Flag, iconClass: 'text-red-600' },
+    { label: t.summaryCards.totalAssigned, value: summary.total, icon: ClipboardList, iconClass: 'text-[#0F6E56]' },
+    { label: t.summaryCards.pendingVisits, value: summary.pending, icon: Clock, iconClass: 'text-[#A65E00]' },
+    { label: t.summaryCards.completedVisits, value: summary.completed, icon: CheckCircle2, iconClass: 'text-[#0F6E56]' },
+    { label: t.summaryCards.highPriorityVisits, value: summary.highPriority, icon: Flag, iconClass: 'text-red-600' },
   ]
 
   return (
