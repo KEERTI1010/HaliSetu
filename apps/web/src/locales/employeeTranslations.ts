@@ -618,3 +618,33 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
     },
   },
 };
+
+// Maps the stored (English) priorityReason strings to EN/KN/HI display strings.
+// Stored mock data is unchanged; only the displayed label is translated.
+export const priorityReasonTranslations: Record<string, Record<Lang, string>> = {
+  'Outstanding ₹2,450 after a part payment of ₹750': {
+    en: 'Outstanding ₹2,450 after a part payment of ₹750',
+    kn: 'ಭಾಗಗೊಂಡ ಪಾವತಿ 750 ನಂತರ ಬಾಕಿ ಮೊತ್ತ 2,450 ಆಗಿದೆ',
+    hi: 'भाग पेमेंट 750 के बाद बकाया राशि 2,450 है',
+  },
+  'Outstanding ₹1,800 — collect before the 31 Dec 2026 due date': {
+    en: 'Outstanding ₹1,800 — collect before the 31 Dec 2026 due date',
+    kn: 'ಬಾಕಿ ಮೊತ್ತ 1,800 — 31 ಡಿಸೆಂಬರ್ 2026 ಯ ಅಂತಿಮ ದಿನಾಂಕ ಯೋಚಿಸಿ ಸೇಕರಿಸಿ',
+    hi: 'बकाया राशि 1,800 — 31 दिसंबर 2026 की अंतिम तिथि से पहले देय राशि संभालें',
+  },
+  'Follow-up: balance payment promised by owner': {
+    en: 'Follow-up: balance payment promised by owner',
+    kn: 'ಪುನರಾವರೋಕಣೆ: ಮಾಲೀಕರು ಬಾಕಿ ಪಾವತಿ ಹಾಕುತ್ತಿರುವುದನ್ನು ನಿರೀಕ್ಷಿಸಿ',
+    hi: 'पुनरावलोकन: मालिक ने बकाया राशि प्रतिबद्धता दी',
+  },
+  'No payment received this year — ₹2,900 outstanding': {
+    en: 'No payment received this year — ₹2,900 outstanding',
+    kn: 'ಈ ವರ್ಷ ಪಾವತಿ ಬಂದಿಲ್ಲ — ಬಾಕಿ ಮೊತ್ತ 2,900',
+    hi: 'इस वर्ष कोई भुगतान नहीं मिला — बकाया राशि 2,900',
+  },
+  'Part payment received — ₹900 outstanding': {
+    en: 'Part payment received — ₹900 outstanding',
+    kn: 'ಭಾಗಗೊಂಡ ಪಾವತಿ ಬಂದಿದೆ — ಬಾಕಿ ಮೊತ್ತ 900',
+    hi: 'भाग पेमेंट मिला — बकाया राशि 900',
+  },
+};

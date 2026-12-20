@@ -68,7 +68,7 @@ export function CollectorToday({ employee }: { employee: Employee }) {
       <section className="space-y-3 rounded-2xl border border-[#D3D1C7] bg-white p-4">
         <div>
           <label htmlFor="employee-search" className="block text-xs font-medium text-[#5F5E5A]">
-            Search assigned properties
+            {t.collector.searchLabel}
           </label>
           <div className="relative mt-1">
             <Search
@@ -81,7 +81,7 @@ export function CollectorToday({ employee }: { employee: Employee }) {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Property ID, owner or ward"
+              placeholder={t.collector.searchPlaceholder}
               className="min-h-12 w-full rounded-xl border border-[#D3D1C7] bg-white py-2 pl-10 pr-3"
             />
           </div>
