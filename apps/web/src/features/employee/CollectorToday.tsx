@@ -93,7 +93,7 @@ export function CollectorToday({ employee }: { employee: Employee }) {
               htmlFor="employee-priority-filter"
               className="block text-xs font-medium text-[#5F5E5A]"
             >
-              Priority
+              {t.collector.priorityLabel}
             </label>
             <select
               id="employee-priority-filter"
@@ -101,10 +101,10 @@ export function CollectorToday({ employee }: { employee: Employee }) {
               onChange={(e) => setPriorityFilter(e.target.value as PriorityFilter)}
               className="mt-1 min-h-12 w-full rounded-xl border border-[#D3D1C7] bg-white px-3"
             >
-              <option value="All">All priorities</option>
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Routine">Routine</option>
+              <option value="All">{t.collector.allPriorities}</option>
+              <option value="High">{t.enums.priorityHigh}</option>
+              <option value="Medium">{t.enums.priorityMedium}</option>
+              <option value="Routine">{t.enums.priorityRoutine}</option>
             </select>
           </div>
           <div>
@@ -112,7 +112,7 @@ export function CollectorToday({ employee }: { employee: Employee }) {
               htmlFor="employee-status-filter"
               className="block text-xs font-medium text-[#5F5E5A]"
             >
-              Visit status
+              {t.collector.visitStatusLabel}
             </label>
             <select
               id="employee-status-filter"
@@ -120,32 +120,29 @@ export function CollectorToday({ employee }: { employee: Employee }) {
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
               className="mt-1 min-h-12 w-full rounded-xl border border-[#D3D1C7] bg-white px-3"
             >
-              <option value="All">All statuses</option>
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Completed">Completed</option>
+              <option value="All">{t.collector.allStatuses}</option>
+              <option value="Pending">{t.enums.statusPending}</option>
+              <option value="In Progress">{t.enums.statusInProgress}</option>
+              <option value="Completed">{t.enums.statusCompleted}</option>
             </select>
           </div>
         </div>
       </section>
 
       <p aria-live="polite" className="text-sm text-[#5F5E5A]">
-        Showing {filteredVisits.length} of {myVisits.length} assigned properties
+        {t.collector.showingCount.replace('{count}', String(filteredVisits.length)).replace('{total}', String(myVisits.length))}
       </p>
 
       {filteredVisits.length === 0 ? (
         <div className="rounded-2xl border border-[#D3D1C7] bg-white p-6 text-center">
-          <p className="font-semibold">No properties match</p>
-          <p className="mt-1 text-sm text-[#5F5E5A]">
-            Try a different search term, or clear the filters to see all of today&apos;s assigned
-            properties.
-          </p>
+          <p className="font-semibold">{t.collector.noMatchesTitle}</p>
+          <p className="mt-1 text-sm text-[#5F5E5A]">{t.collector.noMatchesHint}</p>
           <button
             type="button"
             onClick={clearFilters}
             className="mt-4 min-h-12 rounded-xl border border-[#D3D1C7] px-4 font-medium hover:border-[#0F6E56]"
           >
-            Clear search &amp; filters
+            {t.collector.clearFilters}
           </button>
         </div>
       ) : (
