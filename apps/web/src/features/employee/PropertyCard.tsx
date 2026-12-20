@@ -1,6 +1,8 @@
 import { MapPin } from 'lucide-react'
 import type { AssignedVisit, EmployeePropertyInfo } from './mockEmployeeData'
 import { PriorityBadge, VisitStatusBadge } from './VisitBadges'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { priorityReasonTranslations } from '../../locales/employeeTranslations'
 
 interface PropertyCardProps {
   visit: AssignedVisit
@@ -9,7 +11,11 @@ interface PropertyCardProps {
 }
 
 export function PropertyCard({ visit, property, onOpen }: PropertyCardProps) {
+  const { lang } = useLanguage()
   const reasonClass = visit.priority === 'High' ? 'text-red-700' : 'text-[#A65E00]'
+  const priorityReasonLabel = visit.priorityReason
+    ? (priorityReasonTranslations[visit.priorityReason]?.[lang] ?? visit.priorityReason)
+    : null
 
   return (
     <button
@@ -29,8 +35,8 @@ export function PropertyCard({ visit, property, onOpen }: PropertyCardProps) {
       <span className="mt-3 block">
         <VisitStatusBadge status={visit.visitStatus} />
       </span>
-      {visit.priorityReason && (
-        <span className={`mt-2 block text-xs ${reasonClass}`}>{visit.priorityReason}</span>
+      {priorityReasonLabel && (
+        <span className={`mt-2 block text-xs ${reasonClass}`}>{priorityReasonLabel}</span>
       )}
     </button>
   )
