@@ -23,7 +23,7 @@ export function SyncBanner() {
             <span className="text-[#5F5E5A]">
               {' '}
               · {t.sync.lastSyncedPrefix}
-              {online ? 'just now (simulated)' : t.sync.lastSynced}.{' '}
+              {online ? t.sync.justNow : t.sync.lastSynced}.{' '}
               {t.sync.note}
             </span>
           </p>

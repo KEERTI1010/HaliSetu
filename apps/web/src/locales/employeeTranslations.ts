@@ -124,6 +124,7 @@ export interface EmployeeTranslations {
     simulateOnline: string
     note: string
     lastSynced: string
+    justNow: string
   }
   comingSoon: {
     badge: string
@@ -283,6 +284,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       simulateOnline: 'Simulate online',
       note: 'Demo only — offline sync is not implemented in this prototype yet.',
       lastSynced: 'Today, 8:30 AM',
+      justNow: 'just now (simulated)',
     },
     comingSoon: {
       badge: 'Coming soon',
@@ -442,6 +444,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       simulateOnline: 'ಆನ್ಲೈನ್ ಮಾಡಿ',
       note: 'ಡೆಮೊ ಮಾತ್ರ — ಈ ಪ್ರಯೋಗದಲ್ಲಿ ಆಫಲ್ ಸಿಙ್ಕ್ ಇನ್ನೂ ಅಳವಡಿಸಲಾಗುವುದಿಲ್ಲ.',
       lastSynced: 'ಇಂದು, 8:30 AM',
+      justNow: 'ಈಗ ಸಿಙ್ಕ್ (ಸಿಮ್ಯುಲೇಟೆಡ್)',
     },
     comingSoon: {
       badge: 'ಶೀಘ್ರದಲ್ಲಿ',
@@ -601,6 +604,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       simulateOnline: 'ऑनलाइन मसी करें',
       note: 'डेमो मात्र — यह प्रोटोटाइप में ऑफ़लाइन सिंक अभी लागू नहीं है।',
       lastSynced: 'आज, 8:30 AM',
+      justNow: 'अभी सिंक (सिम्युलेटेड)',
     },
     comingSoon: {
       badge: 'जल्द आ रहा है',
