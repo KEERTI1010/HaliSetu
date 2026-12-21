@@ -16,6 +16,8 @@ const EmployeeScanPage = lazy(() =>
 )
 
 export function EmployeePage() {
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
   const [currentEmployeeId, setCurrentEmployeeId] = useState(employees[0].id)
   const currentEmployee = employees.find((e) => e.id === currentEmployeeId) ?? employees[0]
 
@@ -51,8 +53,8 @@ export function EmployeePage() {
             path="visits"
             element={
               <ComingSoon
-                title="Visit history"
-                description="See completed visits and outcomes from previous days here. Visit recording opens in a later phase."
+                title={t.comingSoon.visitHistoryTitle}
+                description={t.comingSoon.visitHistoryDescription}
                 icon={<ClipboardList size={28} aria-hidden="true" />}
               />
             }
@@ -61,8 +63,8 @@ export function EmployeePage() {
             path="more"
             element={
               <ComingSoon
-                title="More"
-                description="Profile settings, sync options and other employee tools will appear here in a later phase."
+                title={t.comingSoon.moreTitle}
+                description={t.comingSoon.moreDescription}
                 icon={<MoreHorizontal size={28} aria-hidden="true" />}
               />
             }
