@@ -11,6 +11,8 @@ import {
   type EmployeePropertyInfo,
 } from '../../features/employee/mockEmployeeData'
 import { PropertyDetailPanel } from '../../features/employee/PropertyDetailPanel'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 const QR_ELEMENT_ID = 'employee-qr-reader'
 // A Property ID is letters/digits in hyphen-separated segments (e.g. HS-DEMO-1001).
@@ -18,6 +20,8 @@ const QR_ELEMENT_ID = 'employee-qr-reader'
 const PROPERTY_ID_PATTERN = /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/
 
 type CameraState = 'off' | 'starting' | 'on'
+
+type ScanText = (typeof employeeTranslations)['en']
 
 type ScanResult =
   | { kind: 'none' }
@@ -30,21 +34,21 @@ type ScanResult =
       collectorName: string
     }
 
-function cameraErrorMessage(error: unknown): string {
+function cameraErrorMessage(error: unknown, t: ScanText): string {
   const text = error instanceof Error ? `${error.name} ${error.message}` : String(error)
   if (/notallowed|permission|denied/i.test(text)) {
-    return 'Camera permission was denied. Allow camera access in your browser settings, then tap “Start camera scan” again.'
+    return t.scan.cameraPermissionDenied
   }
   if (/notfound|no camera|requested device not found/i.test(text)) {
-    return 'No camera was found on this device. You can still enter a Property ID manually below.'
+    return t.scan.noCameraMessage
   }
   if (/notreadable|in use/i.test(text)) {
-    return 'The camera is already in use by another app. Close that app and try again, or enter a Property ID manually below.'
+    return t.scan.cameraInUseMessage
   }
   if (/secure|https|getusermedia|not supported|undefined/i.test(text)) {
-    return 'Camera access needs a secure connection (HTTPS or localhost) in a supported browser. You can still enter a Property ID manually below.'
+    return t.scan.insecureConnectionMessage
   }
-  return 'The camera could not be started. Check camera permission and try again, or enter a Property ID manually below.'
+  return t.scan.cameraStartFailedMessage
 }
 
 export function EmployeeScanPage({ employee }: { employee: Employee }) {
