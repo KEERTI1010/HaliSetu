@@ -7,6 +7,8 @@ import { SyncBanner } from '../../features/employee/SyncBanner'
 import { EmployeeBottomNav } from '../../features/employee/EmployeeBottomNav'
 import { ComingSoon } from '../../features/employee/ComingSoon'
 import { EmployeeTodayPage } from './EmployeeTodayPage'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { employeeTranslations } from '../../locales/employeeTranslations'
 
 // Lazy-loaded so the QR scanning library is only downloaded on the Scan tab.
 const EmployeeScanPage = lazy(() =>
