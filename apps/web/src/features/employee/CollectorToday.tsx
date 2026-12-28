@@ -12,7 +12,11 @@ import { SummaryCards } from './SummaryCards'
 import { PropertyCard } from './PropertyCard'
 import { PropertyDetailPanel } from './PropertyDetailPanel'
 import { useLanguage } from '../../context/LanguageContext.tsx'
-import { employeeTranslations } from '../../locales/employeeTranslations'
+import {
+  employeeTranslations,
+  translateName,
+  translateWard,
+} from '../../locales/employeeTranslations'
 
 type PriorityFilter = 'All' | Priority
 type StatusFilter = 'All' | VisitStatus
@@ -59,7 +63,9 @@ export function CollectorToday({ employee }: { employee: Employee }) {
       <div>
         <h1 className="text-xl font-semibold">{t.collector.todayTitle}</h1>
         <p className="text-sm text-[#5F5E5A]">
-          {t.collector.todaySub.replace('{name}', employee.name).replace('{ward}', employee.assignedWard)}
+          {t.collector.todaySub
+            .replace('{name}', translateName(employee.name, t))
+            .replace('{ward}', translateWard(employee.assignedWard, t))}
         </p>
       </div>
 
