@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import { ClipboardList, MoreHorizontal } from 'lucide-react'
 import { employees } from '../../features/employee/mockEmployeeData'
 import { EmployeeHeader } from '../../features/employee/EmployeeHeader'
@@ -18,7 +18,14 @@ const EmployeeScanPage = lazy(() =>
 export function EmployeePage() {
   const { lang } = useLanguage()
   const t = employeeTranslations[lang]
-  const [currentEmployeeId, setCurrentEmployeeId] = useState(employees[0].id)
+  const [searchParams] = useSearchParams()
+  const [currentEmployeeId, setCurrentEmployeeId] = useState<string>(() => {
+    const requestedId = searchParams.get('employeeId')
+    if (requestedId && employees.some((e) => e.id === requestedId)) {
+      return requestedId
+    }
+    return employees[0].id
+  })
   const currentEmployee = employees.find((e) => e.id === currentEmployeeId) ?? employees[0]
 
   return (

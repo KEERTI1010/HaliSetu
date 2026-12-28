@@ -1,6 +1,15 @@
 import type { Lang } from './translations'
 
+export interface DynamicTranslations {
+  employeeNames: Record<string, string>
+  roles: Record<string, string>
+  wards: Record<string, string>
+  addressTokens: Record<string, string>
+  locations: Record<string, string>
+}
+
 export interface EmployeeTranslations {
+  dynamic: DynamicTranslations
   header: {
     brand: string
     employeeBadge: string
@@ -11,6 +20,7 @@ export interface EmployeeTranslations {
     assignedWardLine: string
     viewAsLabel: string
     demoProfileNote: string
+    languageLabel: string
   }
   nav: {
     ariaLabel: string
@@ -77,6 +87,7 @@ export interface EmployeeTranslations {
     close: string
     recordVisitComingSoon: string
     assignedToWard: string
+    closeAria: string
   }
   detailNotes: {
     collector: string
@@ -153,6 +164,49 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       viewAsLabel: 'View as (demo)',
       demoProfileNote:
         'Demo profile — there is no real login in this prototype. Use the "View as" switcher below to preview the Bill Collector and Supervisor screens.',
+      languageLabel: 'Language',
+    },
+    dynamic: {
+      employeeNames: {
+        'Suresh Kumar': 'Suresh Kumar',
+        'Priya Shetty': 'Priya Shetty',
+        'Manjunath R.': 'Manjunath R.',
+        'Ramesh Gowda': 'Ramesh Gowda',
+        'Lakshmi Devi': 'Lakshmi Devi',
+        'Kavitha Reddy': 'Kavitha Reddy',
+        'Mohammed Farooq': 'Mohammed Farooq',
+        'Anand Rao': 'Anand Rao',
+        'Sunita Bai': 'Sunita Bai',
+        'Deepa Nair': 'Deepa Nair',
+        'Vijay Kumar': 'Vijay Kumar',
+        'Gopal Patil': 'Gopal Patil',
+      },
+      roles: {
+        'Bill Collector': 'Bill Collector',
+        'Supervisor': 'Supervisor',
+      },
+      wards: {
+        'Ward 1': 'Ward 1',
+        'Ward 2': 'Ward 2',
+        'Ward 3': 'Ward 3',
+        'All wards (Demo Halli)': 'All wards (Demo Halli)',
+      },
+      addressTokens: {
+        House: 'House',
+        'Main Road': 'Main Road',
+        'Cross Road': 'Cross Road',
+        'Market Street': 'Market Street',
+        'Lake View Road': 'Lake View Road',
+        'Gandhi Nagar': 'Gandhi Nagar',
+        'School Road': 'School Road',
+        'Temple Street': 'Temple Street',
+        'Station Road': 'Station Road',
+      },
+      locations: {
+        'Demo Halli': 'Demo Halli',
+        Bantwal: 'Bantwal',
+        'Dakshina Kannada': 'Dakshina Kannada',
+      },
     },
     nav: {
       ariaLabel: 'Employee',
@@ -219,6 +273,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       outstanding: 'Outstanding',
       dueDate: 'Due date',
       close: 'Close',
+      closeAria: 'Close property details',
       recordVisitComingSoon: 'Record visit outcome — coming soon',
       assignedToWard: 'Assigned to {collector} · {ward}',
     },
@@ -313,6 +368,49 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       viewAsLabel: 'ವೀಕ್ಷಿಸಿ (ಡೆಮೊ)',
       demoProfileNote:
         'ಈ ಪ್ರಯೋಗದಲ್ಲಿ ನಿಜವಾದ ಲಾಗಿನ್ ಇಲ್ಲ; ಕೆಳಗಿನ "View as" ಬದಲಾವಣೆಯನ್ನು ಬಳಸಿ ಬಿಲ್ಲ್ ಕಲೆಕ್ಟರ್ ಮತ್ತು ಸಂಪಾಲಕರ ಪರಿಶೀಲನೆಗಳನ್ನು ನೋಡಿ.',
+      languageLabel: 'ಭಾಷೆ',
+    },
+    dynamic: {
+      employeeNames: {
+        'Suresh Kumar': 'ಸುರೇಷ್ ಕುಮಾರ್',
+        'Priya Shetty': 'ಪ್ರಿಯಾ ಶೆಟ್ಟಿ',
+        'Manjunath R.': 'ಮಂಜುನಾಥ್ R.',
+        'Ramesh Gowda': 'ರಮೇಷ್ ಗೌಡ',
+        'Lakshmi Devi': 'ಲಕ್ಷ್ಮಿ ದೇವಿ',
+        'Kavitha Reddy': 'ಕವಿತಾ ರೆಡ್ಡಿ',
+        'Mohammed Farooq': 'ಮೊಹಮ್ಮದ್ ಫಾರೋಕ್',
+        'Anand Rao': 'ಆನಂದ್ ರಾಓ',
+        'Sunita Bai': 'ಸುನಿತಾ ಬಾಯ್',
+        'Deepa Nair': 'ದೀಪಾ ನಾಯರ್',
+        'Vijay Kumar': 'ವಿಜಯ್ ಕುಮಾರ್',
+        'Gopal Patil': 'ಗೋಪಾಲ್ ಪಟೀಲ್',
+      },
+      roles: {
+        'Bill Collector': 'ಬಿಲ್ಲ್ ಕಲೆಕ್ಟರ್',
+        'Supervisor': 'ಸಂಪಾಲಕ',
+      },
+      wards: {
+        'Ward 1': 'ವಾರ್ಡ್ 1',
+        'Ward 2': 'ವಾರ್ಡ್ 2',
+        'Ward 3': 'ವಾರ್ಡ್ 3',
+        'All wards (Demo Halli)': 'ಎಲ್ಲಾ ವಾರ್ಡ್‌ಗಳು (ಡೆಮೊ ಹಲ್ಲಿ)',
+      },
+      addressTokens: {
+        House: 'ಮನೆ',
+        'Main Road': 'ಮುಖ ರಸ್ತೆ',
+        'Cross Road': 'ಕ್ರಾಸ್ ರಸ್ತೆ',
+        'Market Street': 'ಮಾರ್ಕೆಟ್ ರಸ್ತೆ',
+        'Lake View Road': 'ಲೇಕ್ ವ್ಯೂ ರಸ್ತೆ',
+        'Gandhi Nagar': 'ಗಾಂಧಿ ನಗರ',
+        'School Road': 'ಶಾಲಾ ರಸ್ತೆ',
+        'Temple Street': 'ದೇವಾಲಯ ರಸ್ತೆ',
+        'Station Road': 'ಸ್ಟೇಷನ್ ರಸ್ತೆ',
+      },
+      locations: {
+        'Demo Halli': 'ಡೆಮೊ ಹಲ್ಲಿ',
+        Bantwal: 'ಬಂತ್ವಾಲ್',
+        'Dakshina Kannada': 'ದಕ್ಷಿಣ ಕನ್ನಡ',
+      },
     },
     nav: {
       ariaLabel: 'ಸಿಬ್ಬಂದಿ',
@@ -379,6 +477,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       outstanding: 'ಬಾಕಿ',
       dueDate: 'ಅಂತಿಮ ದಿನಾಂಕ',
       close: 'ಮುಚ್ಚಿ',
+      closeAria: 'ವಿವರಗಳ ಮುಚ್ಚಿ',
       recordVisitComingSoon: 'ಭೇಟಿ ಫಲಿತಾಂಶ ದಾಖಲಿಸಿ — ಭವಿಷ್ಯದ ಹಂತದಲ್ಲಿ',
       assignedToWard: '{collector} ಗೆ ಸಂಬಂಧಿಸಿದ್ದುತ್ತ {ward}',
     },
@@ -473,6 +572,49 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       viewAsLabel: 'देखें (डेमो)',
       demoProfileNote:
         'डेमो प्रोफ़ाइल — इस प्रोटोटाइप में कोई असली लॉगिन नहीं है। नीचे "View as" स्विचर का उपयोग करके बिल कलेक्टर और सुपरवाइजर स्क्रीन देखें।',
+      languageLabel: 'भाषा',
+    },
+    dynamic: {
+      employeeNames: {
+        'Suresh Kumar': 'सुर्खे कुमार',
+        'Priya Shetty': 'प्रिया शेट्टी',
+        'Manjunath R.': 'मंजुनाथ र.',
+        'Ramesh Gowda': 'रमेश गोदा',
+        'Lakshmi Devi': 'लक्ष्मी देवी',
+        'Kavitha Reddy': 'कविता रेड्डी',
+        'Mohammed Farooq': 'मोहम्मद फारोक',
+        'Anand Rao': 'आनंद राव',
+        'Sunita Bai': 'सुनिता बाई',
+        'Deepa Nair': 'दीपा नायर',
+        'Vijay Kumar': 'विजय कुमार',
+        'Gopal Patil': 'गोपाल पटिल',
+      },
+      roles: {
+        'Bill Collector': 'बिल कलेक्टर',
+        'Supervisor': 'सुपरवाइजर',
+      },
+      wards: {
+        'Ward 1': 'वार्ड 1',
+        'Ward 2': 'वार्ड 2',
+        'Ward 3': 'वार्ड 3',
+        'All wards (Demo Halli)': 'सभी वार्ड (डेमो हल्ली)',
+      },
+      addressTokens: {
+        House: 'घर',
+        'Main Road': 'मुख रोड',
+        'Cross Road': 'क्रॉस रोड',
+        'Market Street': 'मार्केट स्ट्रीट',
+        'Lake View Road': 'लेक व्यू रोड',
+        'Gandhi Nagar': 'गांधी नगर',
+        'School Road': 'स्कूल रोड',
+        'Temple Street': 'मंदिर स्ट्रीट',
+        'Station Road': 'स्टेशन रोड',
+      },
+      locations: {
+        'Demo Halli': 'डेमो हल्ली',
+        Bantwal: 'बांतवाल',
+        'Dakshina Kannada': 'दक्सिना कन्नड़',
+      },
     },
     nav: {
       ariaLabel: 'सकर्मक',
@@ -539,6 +681,7 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       outstanding: 'बकाया',
       dueDate: 'अंतिम तिथि',
       close: 'बंद करें',
+      closeAria: 'विवरण बंद करें',
       recordVisitComingSoon: 'यात्रा परिणाम दर्ज करें — एक बाद के चरण में',
       assignedToWard: '{collector} को नियुक्त · {ward}',
     },
@@ -648,7 +791,33 @@ export const priorityReasonTranslations: Record<string, Record<Lang, string>> = 
   },
   'Part payment received — ₹900 outstanding': {
     en: 'Part payment received — ₹900 outstanding',
-    kn: 'ಭಾಗಗೊಂಡ ಪಾವತಿ ಬಂದಿದೆ — ಬಾಕಿ ಮೊತ್ತ 900',
+    kn: 'ಭಾಗಗೊಂಡ ಪಾವತಿ 900 — ಬಾಕಿ ಮೊತ್ತ 900',
     hi: 'भाग पेमेंट मिला — बकाया राशि 900',
   },
 };
+
+export function translateName(name: string, t: EmployeeTranslations): string {
+  return t.dynamic.employeeNames[name] ?? name
+}
+
+export function translateRole(role: string, t: EmployeeTranslations): string {
+  return t.dynamic.roles[role] ?? role
+}
+
+export function translateWard(ward: string, t: EmployeeTranslations): string {
+  return t.dynamic.wards[ward] ?? ward
+}
+
+export function translateAddress(address: string, t: EmployeeTranslations): string {
+  let result = address
+  for (const [token, translated] of Object.entries(t.dynamic.addressTokens)) {
+    if (result.includes(token)) {
+      result = result.split(token).join(translated)
+    }
+  }
+  return result
+}
+
+export function translateLocation(location: string, t: EmployeeTranslations): string {
+  return t.dynamic.locations[location] ?? location
+}

@@ -10,6 +10,7 @@ import {
   Pencil,
   ArrowRight,
 } from 'lucide-react'
+import heroImage from '../../assets/hero.png'
 import { translations, langLabels, type Lang } from '../../locales/translations'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 
@@ -107,12 +108,18 @@ export function LandingPage() {
               <h1 className="text-4xl font-bold leading-tight md:text-5xl">{t.heroTitle}</h1>
               <p className="mt-4 text-lg text-[#5F5E5A]">{t.heroDesc}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <button
-                  onClick={() => navigate('/citizen/lookup')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F6E56] px-5 py-3 font-medium text-white hover:bg-[#085041]"
-                >
-                  {t.findProperty} <ArrowRight size={18} aria-hidden="true" />
-                </button>
+              <button
+                onClick={() => navigate('/citizen/lookup')}
+                className="inline-flex items-center gap-2 rounded-full border border-[#0F6E56] bg-white px-5 py-3 font-medium text-[#0F6E56] hover:border-[#085041]"
+              >
+                {t.findProperty} <ArrowRight size={18} aria-hidden="true" />
+              </button>
+              <button
+                onClick={() => navigate('/auth')}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F6E56] px-5 py-3 font-medium text-white hover:bg-[#085041]"
+              >
+                {t.getStarted}
+              </button>
                 <button
                   onClick={() => scrollTo('services')}
                   className="inline-flex items-center gap-2 rounded-full border border-[#D3D1C7] bg-white px-5 py-3 font-medium hover:border-[#0F6E56]"
@@ -122,9 +129,11 @@ export function LandingPage() {
               </div>
             </div>
             <div className="flex justify-center">
-              <div className="h-64 w-64 rounded-3xl bg-[#E1F5EE] flex items-center justify-center">
-                <Search size={64} className="text-[#0F6E56]" aria-hidden="true" />
-              </div>
+              <img
+                src={heroImage}
+                alt=""
+                className="h-64 w-64 rounded-3xl object-cover md:h-72 md:w-80"
+              />
             </div>
           </div>
         </section>

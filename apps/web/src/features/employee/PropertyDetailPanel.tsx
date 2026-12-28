@@ -2,6 +2,15 @@ import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import type { AssignedVisit, EmployeePropertyInfo } from './mockEmployeeData'
 import { PriorityBadge, VisitStatusBadge } from './VisitBadges'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import {
+  employeeTranslations,
+  priorityReasonTranslations,
+  translateAddress,
+  translateLocation,
+  translateName,
+  translateWard,
+} from '../../locales/employeeTranslations'
 
 interface PropertyDetailPanelProps {
   visit: AssignedVisit
@@ -19,6 +28,14 @@ export function PropertyDetailPanel({
   onClose,
   canRecordVisit = true,
 }: PropertyDetailPanelProps) {
+  const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
+  const priorityReasonLabel = visit.priorityReason
+    ? (priorityReasonTranslations[visit.priorityReason]?.[lang] ?? visit.priorityReason)
+    : null
+  const assignedToLine = t.propertyDetails.assignedToWard
+    .replace('{collector}', translateName(collectorName, t))
+    .replace('{ward}', translateWard(property.ward, t))
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -52,12 +69,12 @@ export function PropertyDetailPanel({
             <h2 id="property-detail-title" className="text-lg font-semibold">
               {property.propertyId}
             </h2>
-            <p className="text-sm text-[#5F5E5A]">{property.ownerName}</p>
+            <p className="text-sm text-[#5F5E5A]">{translateName(property.ownerName, t)}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close property details"
+            aria-label={t.propertyDetails.closeAria}
             className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-full border border-[#D3D1C7] text-[#5F5E5A]"
           >
             <X size={20} aria-hidden="true" />
@@ -70,60 +87,60 @@ export function PropertyDetailPanel({
             <PriorityBadge priority={visit.priority} />
           </div>
           {visit.priorityReason && (
-            <p className="mt-2 text-sm text-[#2C2C2A]">{visit.priorityReason}</p>
+            <p className="mt-2 text-sm text-[#2C2C2A]">{priorityReasonLabel}</p>
           )}
-          <p className="mt-2 text-sm text-[#5F5E5A]">
-            Assigned to {collectorName} · {property.ward}
-          </p>
+          <p className="mt-2 text-sm text-[#5F5E5A]">{assignedToLine}</p>
         </div>
 
-        <h3 className="mt-5 font-semibold">Property details</h3>
+        <h3 className="mt-5 font-semibold">{t.propertyDetails.title}</h3>
         <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-[#5F5E5A]">Owner</dt>
-            <dd>{property.ownerName}</dd>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.owner}</dt>
+            <dd>{translateName(property.ownerName, t)}</dd>
           </div>
           <div>
-            <dt className="text-[#5F5E5A]">Address</dt>
-            <dd>{property.address}</dd>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.address}</dt>
+            <dd>{translateAddress(property.address, t)}</dd>
           </div>
           <div>
-            <dt className="text-[#5F5E5A]">Ward</dt>
-            <dd>{property.ward}</dd>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.ward}</dt>
+            <dd>{translateWard(property.ward, t)}</dd>
           </div>
           <div>
-            <dt className="text-[#5F5E5A]">Property type</dt>
-            <dd>{property.propertyType}</dd>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.propertyType}</dt>
+            <dd>{(t.propertyTypes as Record<string, string>)[property.propertyType] ?? property.propertyType}</dd>
           </div>
           <div>
-            <dt className="text-[#5F5E5A]">Area</dt>
-            <dd>{property.areaSqFt} sq ft</dd>
-          </div>
-          <div>
-            <dt className="text-[#5F5E5A]">Location</dt>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.area}</dt>
             <dd>
-              {property.village}, {property.taluk}, {property.district}
+              {property.areaSqFt} {t.propertyDetails.areaUnit}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[#5F5E5A]">{t.propertyDetails.location}</dt>
+            <dd>
+              {`${translateLocation(property.village, t)}, ${translateLocation(property.taluk, t)}, ${translateLocation(property.district, t)}`}
             </dd>
           </div>
         </dl>
 
-        <h3 className="mt-5 font-semibold">Tax summary (FY 2026-27)</h3>
+        <h3 className="mt-5 font-semibold">{t.propertyDetails.taxSummaryTitle}</h3>
         <div className="mt-2 grid grid-cols-3 gap-3 rounded-2xl border border-[#D3D1C7] p-4 text-center">
           <div>
-            <p className="text-xs text-[#5F5E5A]">Assessed</p>
+            <p className="text-xs text-[#5F5E5A]">{t.propertyDetails.assessed}</p>
             <p className="font-bold">₹{property.assessedTax}</p>
           </div>
           <div>
-            <p className="text-xs text-[#5F5E5A]">Paid</p>
+            <p className="text-xs text-[#5F5E5A]">{t.propertyDetails.paid}</p>
             <p className="font-bold">₹{property.paidAmount}</p>
           </div>
           <div>
-            <p className="text-xs text-[#5F5E5A]">Outstanding</p>
+            <p className="text-xs text-[#5F5E5A]">{t.propertyDetails.outstanding}</p>
             <p className="font-bold">₹{outstanding}</p>
           </div>
         </div>
         {property.dueDate && (
-          <p className="mt-2 text-xs text-[#5F5E5A]">Due date: {property.dueDate}</p>
+          <p className="mt-2 text-xs text-[#5F5E5A]">{`${t.propertyDetails.dueDate}: ${property.dueDate}`}</p>
         )}
 
         <div className="mt-6 flex gap-3">
@@ -133,7 +150,7 @@ export function PropertyDetailPanel({
               disabled
               className="min-h-12 flex-1 rounded-xl bg-[#0F6E56] px-4 font-medium text-white opacity-50"
             >
-              Record visit outcome — coming soon
+              {t.propertyDetails.recordVisitComingSoon}
             </button>
           )}
           <button
@@ -145,13 +162,11 @@ export function PropertyDetailPanel({
                 : 'min-h-12 flex-1 rounded-xl bg-[#0F6E56] px-4 font-medium text-white hover:bg-[#085041]'
             }
           >
-            Close
+            {t.propertyDetails.close}
           </button>
         </div>
         <p className="mt-3 text-xs text-[#5F5E5A] text-center">
-          {canRecordVisit
-            ? 'Demo details panel — recording a visit outcome opens in a later phase. Nothing is saved in this prototype.'
-            : 'Supervisor review — full details are visible, but tax assessments and payment records cannot be modified here. Visit outcomes are recorded by the assigned Bill Collector.'}
+          {canRecordVisit ? t.detailNotes.collector : t.detailNotes.supervisor}
         </p>
       </div>
     </div>
