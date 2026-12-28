@@ -4,7 +4,12 @@ import type { Employee } from './mockEmployeeData'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 import { langLabels } from '../../locales/translations'
 import type { Lang } from '../../locales/translations'
-import { employeeTranslations } from '../../locales/employeeTranslations'
+import {
+  employeeTranslations,
+  translateName,
+  translateRole,
+  translateWard,
+} from '../../locales/employeeTranslations'
 
 interface EmployeeHeaderProps {
   employee: Employee
@@ -68,9 +73,9 @@ export function EmployeeHeader({ employee, employees, onSelectEmployee }: Employ
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-semibold">{employee.name}</p>
-                    <p className="text-sm text-[#5F5E5A]">{employee.role}</p>
-                    <p className="text-sm text-[#5F5E5A]">{t.header.assignedLine.replace('{ward}', employee.assignedWard)}</p>
+                    <p className="font-semibold">{translateName(employee.name, t)}</p>
+                    <p className="text-sm text-[#5F5E5A]">{translateRole(employee.role, t)}</p>
+                    <p className="text-sm text-[#5F5E5A]">{t.header.assignedLine.replace('{ward}', translateWard(employee.assignedWard, t))}</p>
                     <p className="mt-1 text-xs text-[#5F5E5A]">{t.header.employeeIdLine.replace('{id}', employee.id)}</p>
                   </div>
                   <button
@@ -93,16 +98,16 @@ export function EmployeeHeader({ employee, employees, onSelectEmployee }: Employ
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-medium">
-              {employee.name} <span className="text-[#5F5E5A]">· {employee.role}</span>
+              {translateName(employee.name, t)} <span className="text-[#5F5E5A]">· {translateRole(employee.role, t)}</span>
             </p>
-            <p className="text-xs text-[#5F5E5A]">{t.header.assignedWardLine.replace('{ward}', employee.assignedWard)}</p>
+            <p className="text-xs text-[#5F5E5A]">{t.header.assignedWardLine.replace('{ward}', translateWard(employee.assignedWard, t))}</p>
           </div>
           <div>
             <label
               htmlFor="employee-lang-select"
               className="block text-xs font-medium text-[#5F5E5A]"
             >
-              Language
+              {t.header.languageLabel}
             </label>
             <select
               id="employee-lang-select"
@@ -133,7 +138,7 @@ export function EmployeeHeader({ employee, employees, onSelectEmployee }: Employ
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
-                  {emp.name} — {emp.role}
+                  {translateName(emp.name, t)} — {translateRole(emp.role, t)}
                 </option>
               ))}
             </select>
