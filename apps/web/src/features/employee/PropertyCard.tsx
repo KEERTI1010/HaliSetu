@@ -2,7 +2,13 @@ import { MapPin } from 'lucide-react'
 import type { AssignedVisit, EmployeePropertyInfo } from './mockEmployeeData'
 import { PriorityBadge, VisitStatusBadge } from './VisitBadges'
 import { useLanguage } from '../../context/LanguageContext.tsx'
-import { priorityReasonTranslations } from '../../locales/employeeTranslations'
+import {
+  employeeTranslations,
+  priorityReasonTranslations,
+  translateAddress,
+  translateName,
+  translateWard,
+} from '../../locales/employeeTranslations'
 
 interface PropertyCardProps {
   visit: AssignedVisit
@@ -12,6 +18,7 @@ interface PropertyCardProps {
 
 export function PropertyCard({ visit, property, onOpen }: PropertyCardProps) {
   const { lang } = useLanguage()
+  const t = employeeTranslations[lang]
   const reasonClass = visit.priority === 'High' ? 'text-red-700' : 'text-[#A65E00]'
   const priorityReasonLabel = visit.priorityReason
     ? (priorityReasonTranslations[visit.priorityReason]?.[lang] ?? visit.priorityReason)
@@ -27,10 +34,10 @@ export function PropertyCard({ visit, property, onOpen }: PropertyCardProps) {
         <span className="font-semibold">{property.propertyId}</span>
         <PriorityBadge priority={visit.priority} />
       </span>
-      <span className="mt-1 block font-medium">{property.ownerName}</span>
+      <span className="mt-1 block font-medium">{translateName(property.ownerName, t)}</span>
       <span className="mt-1 flex items-center gap-1 text-sm text-[#5F5E5A]">
         <MapPin size={14} className="shrink-0" aria-hidden="true" />
-        {property.ward} · {property.address}
+        {translateWard(property.ward, t)} · {translateAddress(property.address, t)}
       </span>
       <span className="mt-3 block">
         <VisitStatusBadge status={visit.visitStatus} />
