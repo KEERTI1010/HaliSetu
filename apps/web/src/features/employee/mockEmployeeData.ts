@@ -61,7 +61,7 @@ export const employees: Employee[] = [
 
 // Fictional Demo Halli properties used only by the employee module.
 // HS-DEMO-1001 and HS-DEMO-1002 are reused from the citizen mock data.
-const extraProperties: EmployeePropertyInfo[] = [
+export const extraProperties: EmployeePropertyInfo[] = [
   {
     propertyId: 'HS-DEMO-1003',
     ownerName: 'Kavitha Reddy',
