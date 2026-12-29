@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getPayments } from '../../lib/payments'
+import { getPayments, totalPaidAmount } from '../../lib/payments'
+import { findReceiptData, downloadReceiptFile } from '../../lib/receipt'
 import { mockProperties, type Transaction } from '../../features/citizen/mockProperties'
 import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
@@ -28,9 +29,14 @@ export function CitizenDashboard() {
     return mockProperties.find((p) => p.propertyId === selectedId) || null
   }, [selectedId])
 
-  const outstanding = (property?.assessedTax ?? 0) - (property?.paidAmount ?? 0)
+  const paid = property ? totalPaidAmount(property.propertyId, property.paidAmount) : 0
+  const outstanding = Math.max(0, (property?.assessedTax ?? 0) - paid)
   const status =
-    !property ? 'paid' : outstanding <= 0 ? 'paid' : outstanding < (property.assessedTax ?? 0) ? 'due' : 'overdue'
+    !property || paid >= (property?.assessedTax ?? 0)
+      ? 'paid'
+      : paid > 0
+        ? 'due'
+        : 'overdue'
 
   const txList = useMemo<TxItem[]>(() => {
     if (!property) return []
@@ -109,8 +115,11 @@ export function CitizenDashboard() {
             </div>
             <select
               value={selectedId}
-              onChange={(e) => setSelectedId(e.target.value)}
-              className="min-h-12 rounded-xl border border-[#D3D1C7] px-3"
+              onChange={(e) => {
+                setSelectedId(e.target.value)
+                sessionStorage.setItem('verifiedPropertyId', e.target.value)
+              }}
+              className="min-h-12 rounded-xl border border-[#D3D1C7] bg-white px-3"
               aria-label="Select property"
             >
               {mockProperties.map((p) => (
@@ -131,7 +140,7 @@ export function CitizenDashboard() {
             </div>
             <div>
               <p className="text-sm text-[#5F5E5A]">{t.paid}</p>
-              <p className="text-xl font-bold">₹{property.paidAmount}</p>
+              <p className="text-xl font-bold">₹{paid}</p>
             </div>
             <div>
               <p className="text-sm text-[#5F5E5A]">{t.outstanding}</p>
@@ -167,10 +176,15 @@ export function CitizenDashboard() {
             </button>
             <button
               onClick={() => {
-                if (latestTransactionId) {
-                  navigate(`/citizen/receipt/${latestTransactionId}`)
-                } else {
+                if (!latestTransactionId) {
                   alert(`${t.receipt} — ${t.comingSoon}`)
+                  return
+                }
+                const data = findReceiptData(latestTransactionId)
+                if (data) {
+                  downloadReceiptFile(data)
+                } else {
+                  navigate(`/citizen/receipt/${latestTransactionId}`)
                 }
               }}
               disabled={!latestTransactionId}
@@ -183,6 +197,18 @@ export function CitizenDashboard() {
             </button>
             <button onClick={() => navigate('/citizen/help')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
               {t.help}
+            </button>
+            <button onClick={() => navigate('/citizen/properties')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.myProperties}
+            </button>
+            <button onClick={() => navigate('/citizen/notifications')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.notifications}
+            </button>
+            <button onClick={() => navigate('/citizen/complaints')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.complaints}
+            </button>
+            <button onClick={() => navigate('/citizen/assisted-payment')} className="min-h-12 rounded-xl border border-[#D3D1C7] hover:border-[#0F6E56]">
+              {t.assistedPayment}
             </button>
           </div>
         </section>

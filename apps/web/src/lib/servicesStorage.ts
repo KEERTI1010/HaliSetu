@@ -10,6 +10,7 @@ export interface CorrectionRequest {
 
 export interface Complaint {
   id: string
+  propertyId: string
   category: string
   subject: string
   description: string
@@ -50,11 +51,26 @@ export function genId(prefix: string) { return `${prefix}-${Math.random().toStri
 export function getCorrections() { return load(K.corrections) as CorrectionRequest[] }
 export function addCorrection(r: CorrectionRequest) { const a = load(K.corrections); a.push(r); save(K.corrections, a) }
 
+export function deleteCorrection(id: string) {
+  const a = load(K.corrections).filter((c) => (c as CorrectionRequest).id !== id)
+  save(K.corrections, a)
+}
+
 export function getComplaints() { return load(K.complaints) as Complaint[] }
 export function addComplaint(c: Complaint) { const a = load(K.complaints); a.push(c); save(K.complaints, a) }
 
+export function deleteComplaint(id: string) {
+  const a = load(K.complaints).filter((c) => (c as Complaint).id !== id)
+  save(K.complaints, a)
+}
+
 export function getAssisted() { return load(K.assisted) as AssistedRequest[] }
 export function addAssisted(r: AssistedRequest) { const a = load(K.assisted); a.push(r); save(K.assisted, a) }
+
+export function deleteAssisted(id: string) {
+  const a = load(K.assisted).filter((r) => (r as AssistedRequest).id !== id)
+  save(K.assisted, a)
+}
 
 export function getNotifications() { return load(K.notifications) as Notification[] }
 export function addNotification(n: Notification) { const a = load(K.notifications); a.push(n); save(K.notifications, a) }

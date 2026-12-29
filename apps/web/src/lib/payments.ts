@@ -27,3 +27,8 @@ export function addPayment(record: PaymentRecord) {
 export function genTransactionId() {
   return 'TXN-DEMO-' + Math.random().toString(36).slice(2, 8).toUpperCase()
 }
+
+export function totalPaidAmount(propertyId: string, basePaid: number): number {
+  const payments = getPayments(propertyId)
+  return basePaid + payments.reduce((sum, p) => sum + p.amount, 0)
+}

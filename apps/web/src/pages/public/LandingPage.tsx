@@ -10,7 +10,7 @@ import {
   Pencil,
   ArrowRight,
 } from 'lucide-react'
-import heroImage from '../../assets/hero.png'
+import heroImage from '../../assets/hero-hallisetu.webp'
 import { translations, langLabels, type Lang } from '../../locales/translations'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 
@@ -132,7 +132,7 @@ export function LandingPage() {
               <img
                 src={heroImage}
                 alt=""
-                className="h-64 w-64 rounded-3xl object-cover md:h-72 md:w-80"
+                className="h-auto w-full max-w-md rounded-3xl object-contain md:max-w-lg"
               />
             </div>
           </div>

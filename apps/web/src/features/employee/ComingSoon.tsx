@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 import { employeeTranslations } from '../../locales/employeeTranslations'
 
@@ -12,6 +12,9 @@ interface ComingSoonProps {
 export function ComingSoon({ title, description, icon }: ComingSoonProps) {
   const { lang } = useLanguage()
   const t = employeeTranslations[lang]
+  const [searchParams] = useSearchParams()
+  const employeeId = searchParams.get('employeeId')
+  const to = employeeId ? `/employee?employeeId=${encodeURIComponent(employeeId)}` : '/employee'
 
   return (
     <section className="rounded-2xl border border-[#D3D1C7] bg-white p-6 text-center">
@@ -24,10 +27,10 @@ export function ComingSoon({ title, description, icon }: ComingSoonProps) {
         {t.comingSoon.badge}
       </span>
       <div className="mt-5">
-        <Link
-          to="/employee"
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#0F6E56] px-4 font-medium text-white hover:bg-[#085041]"
-        >
+      <Link
+        to={to}
+        className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#0F6E56] px-4 font-medium text-white hover:bg-[#085041]"
+      >
           {t.comingSoon.backToToday}
         </Link>
       </div>

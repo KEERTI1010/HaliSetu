@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useSearchParams } from 'react-router-dom'
 import { CalendarCheck, ClipboardList, MoreHorizontal, ScanLine } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 import { employeeTranslations } from '../../locales/employeeTranslations'
@@ -6,11 +6,17 @@ import { employeeTranslations } from '../../locales/employeeTranslations'
 export function EmployeeBottomNav() {
   const { lang } = useLanguage()
   const t = employeeTranslations[lang]
+  const [searchParams] = useSearchParams()
+  const employeeId = searchParams.get('employeeId')
+  const withEmployeeId = (path: string) => {
+    if (!employeeId) return path
+    return `${path}?employeeId=${encodeURIComponent(employeeId)}`
+  }
   const links = [
-    { to: '/employee', label: t.nav.today, icon: CalendarCheck, end: true },
-    { to: '/employee/scan', label: t.nav.scan, icon: ScanLine, end: false },
-    { to: '/employee/visits', label: t.nav.visits, icon: ClipboardList, end: false },
-    { to: '/employee/more', label: t.nav.more, icon: MoreHorizontal, end: false },
+    { to: withEmployeeId('/employee'), label: t.nav.today, icon: CalendarCheck, end: true },
+    { to: withEmployeeId('/employee/scan'), label: t.nav.scan, icon: ScanLine, end: false },
+    { to: withEmployeeId('/employee/visits'), label: t.nav.visits, icon: ClipboardList, end: false },
+    { to: withEmployeeId('/employee/more'), label: t.nav.more, icon: MoreHorizontal, end: false },
   ]
 
   return (

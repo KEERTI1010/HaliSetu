@@ -1,8 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import type { AssignedVisit, EmployeePropertyInfo } from './mockEmployeeData'
 import { PriorityBadge, VisitStatusBadge } from './VisitBadges'
 import { useLanguage } from '../../context/LanguageContext.tsx'
+import { totalPaidAmount } from '../../lib/payments'
+import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import {
   employeeTranslations,
   priorityReasonTranslations,
@@ -49,7 +51,24 @@ export function PropertyDetailPanel({
     }
   }, [onClose])
 
-  const outstanding = property.assessedTax - property.paidAmount
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'hallisetu_payments') setTick((v) => v + 1)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  const paid = totalPaidAmount(property.propertyId, property.paidAmount)
+  const outstanding = Math.max(0, property.assessedTax - paid)
+  const status = paid >= property.assessedTax ? 'paid' : paid > 0 ? 'due' : 'overdue'
+  const statusLabel =
+    status === 'paid'
+      ? dashboardTranslations[lang].statusPaid
+      : status === 'due'
+        ? dashboardTranslations[lang].statusDue
+        : dashboardTranslations[lang].statusOverdue
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
@@ -132,13 +151,14 @@ export function PropertyDetailPanel({
           </div>
           <div>
             <p className="text-xs text-[#5F5E5A]">{t.propertyDetails.paid}</p>
-            <p className="font-bold">₹{property.paidAmount}</p>
+            <p className="font-bold">₹{paid}</p>
           </div>
           <div>
             <p className="text-xs text-[#5F5E5A]">{t.propertyDetails.outstanding}</p>
             <p className="font-bold">₹{outstanding}</p>
           </div>
         </div>
+        <p className="mt-2 text-xs text-[#5F5E5A]">{statusLabel}</p>
         {property.dueDate && (
           <p className="mt-2 text-xs text-[#5F5E5A]">{`${t.propertyDetails.dueDate}: ${property.dueDate}`}</p>
         )}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Html5Qrcode } from 'html5-qrcode'
 import { ArrowLeft, Camera, Lock, ScanLine } from 'lucide-react'
 import {
@@ -54,6 +54,9 @@ function cameraErrorMessage(error: unknown, t: ScanText): string {
 export function EmployeeScanPage({ employee }: { employee: Employee }) {
   const { lang } = useLanguage()
   const t = employeeTranslations[lang]
+  const [searchParams] = useSearchParams()
+  const employeeId = searchParams.get('employeeId')
+  const to = employeeId ? `/employee?employeeId=${encodeURIComponent(employeeId)}` : '/employee'
   const [cameraState, setCameraState] = useState<CameraState>('off')
   const [cameraError, setCameraError] = useState<string | null>(null)
   const [processing, setProcessing] = useState(false)
@@ -267,7 +270,7 @@ export function EmployeeScanPage({ employee }: { employee: Employee }) {
   return (
     <div className="space-y-4">
       <Link
-        to="/employee"
+        to={to}
         className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#D3D1C7] bg-white px-4 font-medium hover:border-[#0F6E56]"
       >
         <ArrowLeft size={18} aria-hidden="true" />

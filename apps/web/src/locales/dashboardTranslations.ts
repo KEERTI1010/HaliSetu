@@ -31,6 +31,10 @@ export const dashboardTranslations: Record<Lang, {
   noTransactions: string
   dueDate: string
   receiptLink: string
+  myProperties: string
+  notifications: string
+  complaints: string
+  assistedPayment: string
   propertyTypes: {
     residential: string
     commercial: string
@@ -43,10 +47,10 @@ export const dashboardTranslations: Record<Lang, {
     financialYear: 'Financial Year 2026-27',
     assessed: 'Total Tax Assessed',
     paid: 'Amount Paid',
-    outstanding: 'Outstanding Amount',
-    statusPaid: 'Paid',
-    statusDue: 'Due Soon',
-    statusOverdue: 'Overdue',
+    outstanding: 'Remaining Amount',
+    statusPaid: 'Fully Paid',
+    statusDue: 'Partially Paid',
+    statusOverdue: 'Unpaid',
     propertyDetails: 'Property Details',
     owner: 'Owner Name',
     propertyType: 'Property Type',
@@ -67,6 +71,10 @@ export const dashboardTranslations: Record<Lang, {
     noTransactions: 'No transactions',
     dueDate: 'Due date',
     receiptLink: 'Receipt',
+    myProperties: 'My Properties',
+    notifications: 'Notifications',
+    complaints: 'Complaints',
+    assistedPayment: 'Assisted Payment Request',
     propertyTypes: {
       residential: 'Residential',
       commercial: 'Commercial',
@@ -79,10 +87,10 @@ export const dashboardTranslations: Record<Lang, {
     financialYear: 'ಹಣಕಾಸು ವರ್ಷ 2026-27',
     assessed: 'ಒಟ್ಟು ತೆರಿಗೆ',
     paid: 'ಪಾವತಿಸಿದ ಮೊತ್ತ',
-    outstanding: 'ಬಾಕಿ ಮೊತ್ತ',
-    statusPaid: 'ಪಾವತಿಸಲಾಗಿದೆ',
-    statusDue: 'ಶೀಘ್ರದಲ್ಲಿ ಬಾಕಿ',
-    statusOverdue: 'ಅವಧಿ ಮೀರಿದೆ',
+    outstanding: 'ಉಳಿಯುವ ಮೊತ್ತ',
+    statusPaid: 'ಪೂರ್ಣ ಪಾವತಿ',
+    statusDue: 'ಭಾಗವಾಗಿ ಪಾವತಿ',
+    statusOverdue: 'ಅಪಾವತಿ',
     propertyDetails: 'ಆಸ್ತಿ ವಿವರಗಳು',
     owner: 'ಮಾಲೀಕರ ಹೆಸರು',
     propertyType: 'ಆಸ್ತಿ ಪ್ರಕಾರ',
@@ -103,6 +111,10 @@ export const dashboardTranslations: Record<Lang, {
     noTransactions: 'ವಹಿವಾಟುಗಳಿಲ್ಲ',
     dueDate: 'ಅಂತಿಮ ದಿನಾಂಕ',
     receiptLink: 'ರಸೀದಿ',
+    myProperties: 'ನನ್ನ ಆಸ್ತಿಗಳು',
+    notifications: 'ಅನುಗತ್ಯಗಳು',
+    complaints: 'ದೂರುಗಳು',
+    assistedPayment: 'ಸಹಾಯ ಪಾವತಿ ವಿನಂತಿ',
     propertyTypes: {
       residential: 'ವಸತಿ',
       commercial: 'ವಾಣಿಜ್ಯ',
@@ -115,10 +127,10 @@ export const dashboardTranslations: Record<Lang, {
     financialYear: 'वित्तीय वर्ष 2026-27',
     assessed: 'कुल कर निर्धारित',
     paid: 'भुगतान की गई राशि',
-    outstanding: 'बकाया राशि',
-    statusPaid: 'भुगतान हो गया',
-    statusDue: 'शीघ्र बाकी',
-    statusOverdue: 'अवधि पार',
+    outstanding: 'शेष राशि',
+    statusPaid: 'पूर्ण भुगतान',
+    statusDue: 'आंशिक भुगतान',
+    statusOverdue: 'अभी भुगतान',
     propertyDetails: 'संपत्ति विवरण',
     owner: 'मालिक का नाम',
     propertyType: 'संपत्ति प्रकार',
@@ -139,6 +151,10 @@ export const dashboardTranslations: Record<Lang, {
     noTransactions: 'कोई लेनदेन नहीं',
     dueDate: 'अंतिम तिथि',
     receiptLink: 'रसीद',
+    myProperties: 'मेरी संपत्तियाँ',
+    notifications: 'सूचनाएँ',
+    complaints: 'शिकायतें',
+    assistedPayment: 'सहायता भुगतान अनुरोध',
     propertyTypes: {
       residential: 'आवासीय',
       commercial: 'व्यावसायिक',

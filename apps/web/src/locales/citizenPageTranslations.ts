@@ -13,7 +13,7 @@ export const receiptTranslations: Record<Lang, {
   status: string
   statusPaid: string
   disclaimer: string
-  downloadPdf: string
+  download: string
   back: string
   notFound: string
   demoPayment: string
@@ -37,7 +37,7 @@ export const receiptTranslations: Record<Lang, {
     status: 'Status',
     statusPaid: 'Paid',
     disclaimer: 'Demo data · Simulated payment',
-    downloadPdf: 'Download PDF',
+    download: 'Download Receipt',
     back: 'Back',
     notFound: 'Receipt not found.',
     demoPayment: 'Demo Payment',
@@ -61,7 +61,7 @@ export const receiptTranslations: Record<Lang, {
     status: 'ಸ್ಥಿತಿ',
     statusPaid: 'ಪಾವತಿಸಲಾಗಿದೆ',
     disclaimer: 'ಡೆಮೊ ಡೇಟಾ · ಸಿಮ್ಯುಲೇಟೆಡ್ ಪಾವತಿ',
-    downloadPdf: 'PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+    download: 'ರಸೀದಿ ಡೌನ್‌ಲೋಡ್',
     back: 'ಹಿಂದೆ',
     notFound: 'ರಸೀದಿ ಕಂಡುಬಂದಿಲ್ಲ.',
     demoPayment: 'ಡೆಮೊ ಪಾವತಿ',
@@ -85,7 +85,7 @@ export const receiptTranslations: Record<Lang, {
     status: 'स्थिति',
     statusPaid: 'भुगतान हो गया',
     disclaimer: 'डेमो डेटा · सिम्युलेटेड भुगतान',
-    downloadPdf: 'PDF डाउनलोड करें',
+    download: 'रसीद डाउनलोड करें',
     back: 'वापस',
     notFound: 'रसीद नहीं मिली।',
     demoPayment: 'डेमो भुगतान',

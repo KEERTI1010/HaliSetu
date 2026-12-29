@@ -25,8 +25,12 @@ export const adminTranslations: Record<Lang, {
   address: string
   propertyType: string
   outstanding: string
+  assessed: string
+  paid: string
+  dueDate: string
   statusPaid: string
   statusOutstanding: string
+  statusUnpaid: string
   statusActive: string
   employeeManagement: string
   name: string
@@ -38,6 +42,13 @@ export const adminTranslations: Record<Lang, {
   complaints: string
   assisted: string
   noRequests: string
+  reqCategory: string
+  reqDate: string
+  reqRequestedChange: string
+  reqReason: string
+  reqDescription: string
+  delete: string
+  deleteConfirm: string
 }> = {
   en: {
     welcome: 'Admin Dashboard',
@@ -63,9 +74,13 @@ export const adminTranslations: Record<Lang, {
     noProperties: 'No properties found',
     address: 'Address',
     propertyType: 'Property Type',
-    outstanding: 'Outstanding',
-    statusPaid: 'Paid',
-    statusOutstanding: 'Outstanding',
+    outstanding: 'Remaining Amount',
+    assessed: 'Tax Assessed',
+    paid: 'Amount Paid',
+    dueDate: 'Due date',
+    statusPaid: 'Fully Paid',
+    statusOutstanding: 'Partially Paid',
+    statusUnpaid: 'Unpaid',
     statusActive: 'Active',
     employeeManagement: 'Employee Management',
     name: 'Name',
@@ -77,6 +92,13 @@ export const adminTranslations: Record<Lang, {
     complaints: 'Complaints',
     assisted: 'Assisted Requests',
     noRequests: 'No requests',
+    reqCategory: 'Category',
+    reqDate: 'Date',
+    reqRequestedChange: 'Requested Change',
+    reqReason: 'Reason',
+    reqDescription: 'Description',
+    delete: 'Delete',
+    deleteConfirm: 'Delete this request? This cannot be undone.',
   },
   kn: {
     welcome: 'ಆಡ್ಮಿನ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
@@ -102,9 +124,13 @@ export const adminTranslations: Record<Lang, {
     noProperties: 'ಯಾವುದೇ ಆಸ್ತಿ ಪತ್ತೆಯಾಗಿಲ್ಲ',
     address: 'ವಿಳಾಸ',
     propertyType: 'ಆಸ್ತಿ ಪ್ರಕಾರ',
-    outstanding: 'ಬಾಕಿ',
-    statusPaid: 'ಪಾವತಲಾಗಿದೆ',
-    statusOutstanding: 'ಬಾಕಿ',
+    outstanding: 'ಉಳಿಯುವ ಮೊತ್ತ',
+    assessed: 'ತೆರಿಗೆ',
+    paid: 'ಪಾವತಿ',
+    dueDate: 'ಅಂತಿಮ ದಿನಾಂಕ',
+    statusPaid: 'ಪೂರ್ಣ ಪಾವತಿ',
+    statusOutstanding: 'ಭಾಗವಾಗಿ ಪಾವತಿ',
+    statusUnpaid: 'ಅಪಾವತಿ',
     statusActive: 'ಕ್ರಿಯಾಶೀಲ',
     employeeManagement: 'ಉದ್ಯೋಗಿ ನಿರ್ವಹಣೆ',
     name: 'ಹೆಸರು',
@@ -116,6 +142,13 @@ export const adminTranslations: Record<Lang, {
     complaints: 'ದೂರುಗಳು',
     assisted: 'ಸಹಾಯ ವಿನಂತಿಗಳು',
     noRequests: 'ಯಾವುದೇ ವಿನಂತಿಗಳು ಇಲ್ಲ',
+    reqCategory: 'ವಿಭಾಗ',
+    reqDate: 'ದಿನಾಂಕ',
+    reqRequestedChange: 'ವಿನಂತಿಸಿದ ತಿದ್ದುಪಡಿ',
+    reqReason: 'ಕಾರಣ',
+    reqDescription: 'ವಿವರಣೆ',
+    delete: 'ಅಗತ್ಯ ನಿರ್ಬಂಧಿಸಿ',
+    deleteConfirm: 'ಈ ವಿನಂತಿಯನ್ನು ಅಗತ್ಯ ನಿರ್ಬಂಧಿಸಿ? ಇದನ್ನು ರದ್ದು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.',
   },
   hi: {
     welcome: 'प्रशासक डैशबोर्ड',
@@ -141,9 +174,13 @@ export const adminTranslations: Record<Lang, {
     noProperties: 'कोई संपत्ति नहीं',
     address: 'पता',
     propertyType: 'संपत्ति प्रकार',
-    outstanding: 'बकाया',
-    statusPaid: 'भुगतान हो गया',
-    statusOutstanding: 'बकाया',
+    outstanding: 'शेष राशि',
+    assessed: 'कर निर्धारित',
+    paid: 'भुगतान की गई राशि',
+    dueDate: 'अंतिम तिथि',
+    statusPaid: 'पूर्ण भुगतान',
+    statusOutstanding: 'आंशिक भुगतान',
+    statusUnpaid: 'अभी भुगतान',
     statusActive: 'सक्रिय',
     employeeManagement: 'कर्मचारी प्रबंधन',
     name: 'नाम',
@@ -155,5 +192,12 @@ export const adminTranslations: Record<Lang, {
     complaints: 'शिकायतें',
     assisted: 'सहायता अनुरोध',
     noRequests: 'कोई अनुरोध नहीं',
+    reqCategory: 'श्रेणी',
+    reqDate: 'दिनांक',
+    reqRequestedChange: 'अनुरोधित सुधार',
+    reqReason: 'कारण',
+    reqDescription: 'विवरण',
+    delete: 'हटाएँ',
+    deleteConfirm: 'इस अनुरोध को हटाएँ? यह दोहराया नहीं जा सकता।',
   },
 }

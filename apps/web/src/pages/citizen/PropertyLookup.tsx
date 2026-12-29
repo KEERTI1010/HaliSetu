@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { mockProperties, type Property } from '../../features/citizen/mockProperties'
+import { useLanguage } from '../../context/LanguageContext.tsx'
+import { lookupTranslations } from '../../locales/citizenPagesTranslations'
 
 const DEMO_OTP = '123456'
 const OTP_EXPIRY_MS = 5 * 60 * 1000
@@ -9,6 +11,8 @@ const MAX_ATTEMPTS = 3
 
 export function PropertyLookup() {
   const navigate = useNavigate()
+  const { lang } = useLanguage()
+  const t = lookupTranslations[lang]
   const [propertyId, setPropertyId] = useState('')
   const [property, setProperty] = useState<Property | null>(null)
   const [lookupError, setLookupError] = useState<string | null>(null)
@@ -29,7 +33,7 @@ export function PropertyLookup() {
     setTimeout(() => {
       const found = mockProperties.find((p) => p.propertyId === propertyId.trim())
       if (!found) {
-        setLookupError('Property not found. Try HS-DEMO-1001')
+        setLookupError(t.propertyNotFound)
       } else {
         setProperty(found)
       }
@@ -48,11 +52,11 @@ export function PropertyLookup() {
   const verifyOtp = (e: React.FormEvent) => {
     e.preventDefault()
     if (lockedUntil && Date.now() < lockedUntil) {
-      setOtpError('Locked. Try later.')
+      setOtpError(t.otpLocked)
       return
     }
     if (otpExpiry && Date.now() > otpExpiry) {
-      setOtpError('OTP expired.')
+      setOtpError(t.otpExpired)
       return
     }
     if (otp === DEMO_OTP) {
@@ -63,9 +67,9 @@ export function PropertyLookup() {
       setAttempts(next)
       if (next >= MAX_ATTEMPTS) {
         setLockedUntil(Date.now() + LOCKOUT_MS)
-        setOtpError('Too many attempts. Locked for 15 minutes.')
+        setOtpError(t.tooManyAttempts)
       } else {
-        setOtpError('Incorrect OTP. Attempts left: ' + (MAX_ATTEMPTS - next))
+        setOtpError(t.incorrectOtp(MAX_ATTEMPTS - next))
       }
     }
   }
@@ -73,16 +77,14 @@ export function PropertyLookup() {
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A] flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-2xl border border-[#D3D1C7] bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">Find My Property</h1>
-        <p className="mt-2 text-sm text-[#5F5E5A]">
-          Enter your Property ID. Example: HS-DEMO-1001
-        </p>
+        <h1 className="text-2xl font-semibold">{t.title}</h1>
+        <p className="mt-2 text-sm text-[#5F5E5A]">{t.description}</p>
 
         <form onSubmit={handleLookup} className="mt-4 space-y-3">
           <input
             value={propertyId}
             onChange={(e) => setPropertyId(e.target.value)}
-            placeholder="Property ID"
+            placeholder={t.propertyIdPlaceholder}
             className="w-full min-h-12 rounded-xl border border-[#D3D1C7] px-3"
             required
           />
@@ -91,7 +93,7 @@ export function PropertyLookup() {
             className="w-full min-h-12 rounded-xl bg-[#0F6E56] font-medium text-white hover:bg-[#085041]"
             disabled={loading}
           >
-            {loading ? 'Looking up...' : 'Lookup'}
+            {loading ? t.lookingUp : t.lookup}
           </button>
         </form>
 
@@ -105,11 +107,9 @@ export function PropertyLookup() {
               onClick={sendOtp}
               className="mt-3 w-full min-h-12 rounded-xl bg-[#0F6E56] font-medium text-white hover:bg-[#085041]"
             >
-              Send Demo OTP
+              {t.sendDemoOtp}
             </button>
-            <p className="mt-2 text-xs text-[#5F5E5A]">
-              DEMO: OTP is 123456. No SMS is sent.
-            </p>
+            <p className="mt-2 text-xs text-[#5F5E5A]">{t.demoOtpHint}</p>
           </div>
         )}
 
@@ -118,7 +118,7 @@ export function PropertyLookup() {
             <input
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              placeholder="6-digit OTP"
+              placeholder={t.otpPlaceholder}
               maxLength={6}
               className="w-full min-h-12 rounded-xl border border-[#D3D1C7] px-3"
               required
@@ -127,10 +127,10 @@ export function PropertyLookup() {
               type="submit"
               className="w-full min-h-12 rounded-xl bg-[#0F6E56] font-medium text-white hover:bg-[#085041]"
             >
-              Verify OTP
+              {t.verifyOtp}
             </button>
             {otpError && <p className="text-sm text-red-600">{otpError}</p>}
-            <p className="text-xs text-[#5F5E5A]">DEMO OTP: 123456</p>
+            <p className="text-xs text-[#5F5E5A]">{t.demoOtpNote}</p>
           </form>
         )}
       </div>

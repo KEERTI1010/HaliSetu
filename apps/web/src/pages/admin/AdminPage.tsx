@@ -1,14 +1,18 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { adminTranslations } from '../../locales/adminTranslations'
 import { useLanguage } from '../../context/LanguageContext.tsx'
-import { langLabels } from '../../locales/translations'
-import { employees, extraProperties } from '../../features/employee/mockEmployeeData'
+import { langLabels, formatDateForLang } from '../../locales/translations'
+import { employees } from '../../features/employee/mockEmployeeData'
 import { mockProperties } from '../../features/citizen/mockProperties'
 import {
+  deleteAssisted,
+  deleteComplaint,
+  deleteCorrection,
   getComplaints,
   getCorrections,
   getAssisted,
 } from '../../lib/servicesStorage'
+import { getPayments, totalPaidAmount } from '../../lib/payments'
 
 interface AdminProperty {
   propertyId: string
@@ -33,16 +37,16 @@ export function AdminPage() {
   const [wardFilter, setWardFilter] = useState('')
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
-  const properties: AdminProperty[] = [
-    ...mockProperties,
-    ...extraProperties.map((p) => ({ ...p, transactions: [] })),
-  ]
+  const properties: AdminProperty[] = mockProperties
   const wards = Array.from(new Set(properties.map((p) => p.ward)))
-  const totalTaxCollected = properties.reduce((sum, p) => sum + p.paidAmount, 0)
-  const totalOutstanding = properties.reduce(
-    (sum, p) => sum + Math.max(0, p.assessedTax - p.paidAmount),
+  const totalTaxCollected = properties.reduce(
+    (sum, p) => sum + totalPaidAmount(p.propertyId, p.paidAmount),
     0,
   )
+  const totalOutstanding = properties.reduce((sum, p) => {
+    const paid = totalPaidAmount(p.propertyId, p.paidAmount)
+    return sum + Math.max(0, p.assessedTax - paid)
+  }, 0)
 
   const filteredProperties = properties.filter((p) => {
     const matchesSearch =
@@ -54,21 +58,69 @@ export function AdminPage() {
     return matchesSearch && matchesWard
   })
 
-  const recentActivity = mockProperties
-    .flatMap((p) => p.transactions)
+  const storedPayments = mockProperties.flatMap((p) => getPayments(p.propertyId))
+  const recentActivity = [
+    ...storedPayments.map((p) => ({
+      id: p.transactionId,
+      date: p.date,
+      amount: p.amount,
+      propertyId: p.propertyId,
+      ownerName: mockProperties.find((x) => x.propertyId === p.propertyId)?.ownerName ?? '',
+    })),
+    ...mockProperties.flatMap((p) =>
+      p.transactions.map((tx) => ({
+        id: tx.id,
+        date: tx.date,
+        amount: tx.amount,
+        propertyId: p.propertyId,
+        ownerName: p.ownerName,
+      })),
+    ),
+  ]
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 5)
 
-  const corrections = getCorrections()
-  const complaints = getComplaints()
-  const assisted = getAssisted()
+  const [requests, setRequests] = useState(() => ({
+    corrections: getCorrections(),
+    complaints: getComplaints(),
+    assisted: getAssisted(),
+  }))
+
+  const refreshRequests = useCallback(() => {
+    setRequests({
+      corrections: getCorrections(),
+      complaints: getComplaints(),
+      assisted: getAssisted(),
+    })
+  }, [])
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key && (e.key === 'hs_corrections' || e.key === 'hs_complaints' || e.key === 'hs_assisted' || e.key === 'hallisetu_payments')) {
+        refreshRequests()
+      }
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') refreshRequests()
+    }
+    window.addEventListener('storage', onStorage)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [refreshRequests])
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const paymentStatusOf = (p: AdminProperty) =>
-    p.paidAmount >= p.assessedTax ? t.statusPaid : t.statusOutstanding
+  const paymentStatusOf = (p: AdminProperty) => {
+    const paid = totalPaidAmount(p.propertyId, p.paidAmount)
+    if (paid >= p.assessedTax) return t.statusPaid
+    if (paid > 0) return t.statusOutstanding
+    return t.statusUnpaid
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#2C2C2A]">
@@ -141,7 +193,7 @@ export function AdminPage() {
                   <li key={txn.id} className="flex items-center justify-between py-2 text-sm">
                     <span>{txn.id}</span>
                     <span className="text-[#5F5E5A]">
-                      {txn.date} · ₹{txn.amount.toLocaleString('en-IN')}
+                      {txn.propertyId} · {txn.ownerName} · {txn.date} · ₹{txn.amount.toLocaleString('en-IN')}
                     </span>
                   </li>
                 ))}
@@ -211,9 +263,23 @@ export function AdminPage() {
                       {expandedId === p.propertyId && (
                         <tr key={`${p.propertyId}-details`} className="border-t border-[#D3D1C7] bg-[#FAF9F5]">
                           <td colSpan={6} className="px-4 py-4 text-sm">
-                            <p>{t.address}: {p.address}</p>
-                            <p>{t.propertyType}: {p.propertyType}</p>
-                            <p>{t.outstanding}: ₹{Math.max(0, p.assessedTax - p.paidAmount).toLocaleString('en-IN')}</p>
+                            <p>
+                              {t.address}: {p.address}
+                            </p>
+                            <p>
+                              {t.propertyType}: {p.propertyType}
+                            </p>
+                            <p>
+                              {t.outstanding}: ₹
+                              {Math.max(0, p.assessedTax - totalPaidAmount(p.propertyId, p.paidAmount)).toLocaleString('en-IN')}
+                            </p>
+                            <p>
+                              {t.assessed}: ₹{p.assessedTax.toLocaleString('en-IN')}
+                            </p>
+                            <p>
+                              {t.paid}: ₹{totalPaidAmount(p.propertyId, p.paidAmount).toLocaleString('en-IN')}
+                            </p>
+                            {p.dueDate && <p>{t.dueDate}: {p.dueDate}</p>}
                           </td>
                         </tr>
                       )}
@@ -259,22 +325,43 @@ export function AdminPage() {
 
           <section id="requests" className="mt-12">
             <h2 className="text-xl font-semibold">{t.serviceRequests}</h2>
-            {corrections.length === 0 && complaints.length === 0 && assisted.length === 0 ? (
+            {requests.corrections.length === 0 && requests.complaints.length === 0 && requests.assisted.length === 0 ? (
               <p className="mt-4 text-sm text-[#5F5E5A]">{t.noRequests}</p>
             ) : (
               <div className="mt-4 grid gap-6 lg:grid-cols-3">
                 <div className="rounded-2xl border border-[#D3D1C7] bg-white p-5 shadow-sm">
                   <h3 className="font-semibold">{t.corrections}</h3>
-                  {corrections.length === 0 ? (
+                  {requests.corrections.length === 0 ? (
                     <p className="mt-2 text-sm text-[#5F5E5A]">{t.noRequests}</p>
                   ) : (
                     <ul className="mt-2 divide-y divide-[#D3D1C7]">
-                      {corrections.map((c) => (
+                      {requests.corrections.map((c) => (
                         <li key={c.id} className="py-2 text-sm">
                           <span className="font-medium">{c.id}</span>
                           <span className="block text-[#5F5E5A]">
                             {c.propertyId} · {c.category}
                           </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.status}: {c.status} · {t.reqDate}: {formatDateForLang(c.date, lang)}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.reqRequestedChange}: {c.requestedChange}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.reqReason}: {c.reason}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(t.deleteConfirm)) {
+                                deleteCorrection(c.id)
+                                refreshRequests()
+                              }
+                            }}
+                            className="mt-1 text-sm text-red-600 underline"
+                          >
+                            {t.delete}
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -282,14 +369,37 @@ export function AdminPage() {
                 </div>
                 <div className="rounded-2xl border border-[#D3D1C7] bg-white p-5 shadow-sm">
                   <h3 className="font-semibold">{t.complaints}</h3>
-                  {complaints.length === 0 ? (
+                  {requests.complaints.length === 0 ? (
                     <p className="mt-2 text-sm text-[#5F5E5A]">{t.noRequests}</p>
                   ) : (
                     <ul className="mt-2 divide-y divide-[#D3D1C7]">
-                      {complaints.map((c) => (
+                      {requests.complaints.map((c) => (
                         <li key={c.id} className="py-2 text-sm">
                           <span className="font-medium">{c.id}</span>
-                          <span className="block text-[#5F5E5A]">{c.subject}</span>
+                          <span className="block text-[#5F5E5A]">
+                            {c.propertyId ? `${c.propertyId} · ` : ''}{c.subject}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.reqCategory}: {c.category}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.status}: {c.status} · {t.reqDate}: {formatDateForLang(c.date, lang)}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.reqDescription}: {c.description}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(t.deleteConfirm)) {
+                                deleteComplaint(c.id)
+                                refreshRequests()
+                              }
+                            }}
+                            className="mt-1 text-sm text-red-600 underline"
+                          >
+                            {t.delete}
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -297,16 +407,34 @@ export function AdminPage() {
                 </div>
                 <div className="rounded-2xl border border-[#D3D1C7] bg-white p-5 shadow-sm">
                   <h3 className="font-semibold">{t.assisted}</h3>
-                  {assisted.length === 0 ? (
+                  {requests.assisted.length === 0 ? (
                     <p className="mt-2 text-sm text-[#5F5E5A]">{t.noRequests}</p>
                   ) : (
                     <ul className="mt-2 divide-y divide-[#D3D1C7]">
-                      {assisted.map((a) => (
+                      {requests.assisted.map((a) => (
                         <li key={a.id} className="py-2 text-sm">
                           <span className="font-medium">{a.id}</span>
                           <span className="block text-[#5F5E5A]">
                             {a.propertyId} · ₹{a.outstanding}
                           </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.status}: {a.status} · {t.reqDate}: {formatDateForLang(a.date, lang)}
+                          </span>
+                          <span className="block text-[#5F5E5A]">
+                            {t.reqReason}: {a.reason}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(t.deleteConfirm)) {
+                                deleteAssisted(a.id)
+                                refreshRequests()
+                              }
+                            }}
+                            className="mt-1 text-sm text-red-600 underline"
+                          >
+                            {t.delete}
+                          </button>
                         </li>
                       ))}
                     </ul>

@@ -20,6 +20,7 @@ export function CorrectionRequest() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (submitted) return
     const id = genId('CORR')
     addCorrection({ id, propertyId, category, requestedChange: change, reason, status: 'Pending Review', date: new Date().toISOString() })
     setSubmitted(id)
@@ -42,7 +43,7 @@ export function CorrectionRequest() {
             <label htmlFor="correction-property" className="mb-1 block text-xs font-medium text-[#5F5E5A]">
               {t.propertyLabel}
             </label>
-            <select id="correction-property" value={propertyId} onChange={(e) => setPropertyId(e.target.value)} className="w-full min-h-12 rounded-xl border border-[#D3D1C7] px-3">
+            <select id="correction-property" value={propertyId} onChange={(e) => { setPropertyId(e.target.value); sessionStorage.setItem('verifiedPropertyId', e.target.value) }} className="w-full min-h-12 rounded-xl border border-[#D3D1C7] px-3">
               {mockProperties.map((p) => <option key={p.propertyId} value={p.propertyId}>{p.propertyId}</option>)}
             </select>
           </div>
@@ -68,7 +69,7 @@ export function CorrectionRequest() {
             </label>
             <textarea id="correction-reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t.reasonPlaceholder} required className="w-full rounded-xl border border-[#D3D1C7] px-3 py-2" />
           </div>
-          <button type="submit" className="w-full min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041]">{t.submit}</button>
+          <button type="submit" disabled={submitted !== null} className="w-full min-h-12 rounded-xl bg-[#0F6E56] text-white hover:bg-[#085041] disabled:opacity-50">{t.submit}</button>
         </form>
         {submitted && <p className="text-sm text-[#0F6E56]">{t.requestIdLabel}: {submitted} — {t.successStatus}</p>}
       </div>
