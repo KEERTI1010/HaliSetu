@@ -1,6 +1,6 @@
 import { supabase } from './supabase'
 
-export async function testSupabaseConnection() {
+export async function testSupabaseConnection(): Promise<void> {
   const { data, error } = await supabase.auth.getSession()
 
   if (error) {
