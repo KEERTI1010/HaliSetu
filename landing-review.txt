@@ -1,0 +1,13 @@
+﻿diff --git a/apps/web/src/pages/public/LandingPage.tsx b/apps/web/src/pages/public/LandingPage.tsx
+index 4b639ff..62728e5 100644
+--- a/apps/web/src/pages/public/LandingPage.tsx
++++ b/apps/web/src/pages/public/LandingPage.tsx
+@@ -10,7 +10,7 @@ import {
+   Pencil,
+   ArrowRight,
+ } from 'lucide-react'
+-import heroImage from '../../assets/hero.png'
++import heroImage from '../../assets/hero-rural.svg'
+ import { translations, langLabels, type Lang } from '../../locales/translations'
+ import { useLanguage } from '../../context/LanguageContext.tsx'
+ 
