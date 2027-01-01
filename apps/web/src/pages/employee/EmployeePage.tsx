@@ -7,6 +7,7 @@ import { SyncBanner } from '../../features/employee/SyncBanner'
 import { EmployeeBottomNav } from '../../features/employee/EmployeeBottomNav'
 import { ComingSoon } from '../../features/employee/ComingSoon'
 import { EmployeeTodayPage } from './EmployeeTodayPage'
+import { PropertyQrPage } from './PropertyQrPage'
 import { useLanguage } from '../../context/LanguageContext.tsx'
 import { employeeTranslations } from '../../locales/employeeTranslations'
 
@@ -55,6 +56,10 @@ export function EmployeePage() {
                 <EmployeeScanPage employee={currentEmployee} />
               </Suspense>
             }
+          />
+          <Route
+            path="qr"
+            element={<PropertyQrPage />}
           />
           <Route
             path="visits"
