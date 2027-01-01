@@ -29,6 +29,12 @@ export interface EmployeeTranslations {
     visits: string
     more: string
   }
+  qr: {
+    title: string
+    subtitle: string
+    download: string
+    print: string
+  }
   enums: {
     priorityHigh: string
     priorityMedium: string
@@ -214,6 +220,13 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       scan: 'Scan',
       visits: 'Visits',
       more: 'More',
+    },
+    qr: {
+      title: 'Property QR Codes',
+      subtitle:
+        'Each property ID below has a unique QR code. Scan it with the employee scanner, or download/print the codes.',
+      download: 'Download PNG',
+      print: 'Print',
     },
     enums: {
       priorityHigh: 'High',
@@ -419,6 +432,13 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       visits: 'ಭೇಟಿಗಳು',
       more: 'ಹೆಚ್ಚು',
     },
+    qr: {
+      title: 'ಆಸ್ತಿ QR ಕೋಡ್‌ಗಳು',
+      subtitle:
+        'ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ಆಸ್ತಿ ID ಗೆ ಒಂದು ಪ್ರತ್ಯೇಕ QR ಕೋಡ್ ಇದೆ. ಸಿಬ್ಬಂದಿ ಸ್ಕ್ಯಾನರ್‌ಗೆ ಇಡಿ, ಅಥವಾ ಡೌನ್‌ಲೋಡ್/ಪ್ರಿನ್ಟ್ ಮಾಡಿ.',
+      download: 'PNG ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+      print: 'ಪ್ರಿನ್ಟ್ ಮಾಡಿ',
+    },
     enums: {
       priorityHigh: 'ಅಧಿಕ',
       priorityMedium: 'ಮಧ್ಯಮ',
@@ -622,6 +642,13 @@ export const employeeTranslations: Record<Lang, EmployeeTranslations> = {
       scan: 'स्कैन',
       visits: 'मुलाकात',
       more: 'और',
+    },
+    qr: {
+      title: 'संपत्ति QR कोड',
+      subtitle:
+        'नीचे की हर संपत्ति ID के लिए एक अद्वितीय QR कोड है। सब्स्टेंट का स्कैनर या डाउनलोड/प्रिंट करें।',
+      download: 'PNG डाउनलोड करें',
+      print: 'प्रिंट करें',
     },
     enums: {
       priorityHigh: 'उच्च',
