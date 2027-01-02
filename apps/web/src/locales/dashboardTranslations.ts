@@ -18,6 +18,8 @@ export const dashboardTranslations: Record<Lang, {
   taluk: string
   district: string
   area: string
+  qrTitle: string
+  qrDownload: string
   quickActions: string
   payTax: string
   history: string
@@ -58,6 +60,8 @@ export const dashboardTranslations: Record<Lang, {
     taluk: 'Taluk',
     district: 'District',
     area: 'Area (sq ft)',
+    qrTitle: 'Property QR Code',
+    qrDownload: 'Download QR',
     quickActions: 'Quick Actions',
     payTax: 'Pay Tax',
     history: 'View Payment History',
@@ -98,6 +102,8 @@ export const dashboardTranslations: Record<Lang, {
     taluk: 'ತಾಲೂಕು',
     district: 'ಜಿಲ್ಲೆ',
     area: 'ವಿಸ್ತೀರ್ಣ (ಚ.ಅಡಿ)',
+    qrTitle: 'ಆಸ್ತಿ QR ಕೋಡ್',
+    qrDownload: 'QR ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
     quickActions: 'ತ್ವರಿತ ಕ್ರಿಯೆಗಳು',
     payTax: 'ತೆರಿಗೆ ಪಾವತಿಸಿ',
     history: 'ಪಾವತಿ ಇತಿಹಾಸ',
@@ -138,6 +144,8 @@ export const dashboardTranslations: Record<Lang, {
     taluk: 'तालुक',
     district: 'जिला',
     area: 'क्षेत्रफल (च.फु.)',
+    qrTitle: 'संपत्ति QR कोड',
+    qrDownload: 'QR डाउनलोड करें',
     quickActions: 'त्वरित कार्य',
     payTax: 'कर भुगतान करें',
     history: 'भुगतान इतिहास',

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getPayments, totalPaidAmount } from '../../lib/payments'
 import { findReceiptData, downloadReceiptFile } from '../../lib/receipt'
 import { mockProperties, type Transaction } from '../../features/citizen/mockProperties'
+import { generatePropertyQrDataUrl } from '../../features/employee/propertyQr'
 import { dashboardTranslations } from '../../locales/dashboardTranslations'
 import type { Lang } from '../../locales/translations'
 import { langLabels, formatDateForLang } from '../../locales/translations'
@@ -28,6 +29,19 @@ export function CitizenDashboard() {
   const property = useMemo(() => {
     return mockProperties.find((p) => p.propertyId === selectedId) || null
   }, [selectedId])
+
+  const qrDataUrl = useMemo(() => {
+    if (!property) return ''
+    return generatePropertyQrDataUrl(property.propertyId)
+  }, [property])
+
+  const handleDownloadQr = () => {
+    if (!property || !qrDataUrl) return
+    const a = document.createElement('a')
+    a.href = qrDataUrl
+    a.download = `${property.propertyId}.png`
+    a.click()
+  }
 
   const paid = property ? totalPaidAmount(property.propertyId, property.paidAmount) : 0
   const outstanding = Math.max(0, (property?.assessedTax ?? 0) - paid)
@@ -128,6 +142,24 @@ export function CitizenDashboard() {
                 </option>
               ))}
             </select>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-[#D3D1C7] bg-white p-5">
+          <h2 className="text-lg font-semibold">{t.qrTitle}</h2>
+          <div className="mt-4 flex flex-col items-center gap-3">
+            <img
+              src={qrDataUrl}
+              alt={property.propertyId}
+              className="mx-auto w-24"
+            />
+            <p className="text-sm font-medium">{property.propertyId}</p>
+            <button
+              onClick={handleDownloadQr}
+              className="min-h-12 rounded-xl border border-[#D3D1C7] px-4 text-sm font-medium hover:border-[#0F6E56]"
+            >
+              {t.qrDownload}
+            </button>
           </div>
         </section>
 
