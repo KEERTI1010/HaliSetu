@@ -4,7 +4,7 @@ const qrCache = new Map<string, string>()
 
 export function generatePropertyQrDataUrl(
   propertyId: string,
-  size = 200,
+  cellSize = 6,
   margin = 4,
 ): string {
   const cached = qrCache.get(propertyId)
@@ -13,7 +13,7 @@ export function generatePropertyQrDataUrl(
   const qr = qrcode(0, 'M')
   qr.addData(propertyId)
   qr.make()
-  const dataUrl = qr.createDataURL(size, margin)
+  const dataUrl = qr.createDataURL(cellSize, margin)
   qrCache.set(propertyId, dataUrl)
   return dataUrl
 }
